@@ -1,0 +1,31 @@
+# Quick check of the per-head analyses on a small model, on the generations of smoke.yaml; not used in the paper.
+name: smoke_heads
+behavior: {exp: smoke, len: 128, n: 30, decoding: greedy, pool: prompts/minipile_pool.parquet}
+blocks:
+  - &single
+    name: single
+    kind: ablate
+    dtypes: [float32]
+    models: {pythia-70m: [step143000]}
+    modes: [mean]
+    layer_chunk: 6
+    n_prompts: 10
+    n_ref: 8
+    ref_conds: [raw64]
+  - &sets
+    name: sets
+    kind: topk
+    dtypes: [float32]
+    models: {pythia-70m: [step143000]}
+    modes: [mean]
+    ks: [1, 4]
+    n_random: 1
+    n_random_lm: 1
+    n_ref: 8
+    ref_conds: [raw64]
+    score: {mode: mean, condition: icl, ks: [1, 2, 3], split: A}
+    n_prompts: 10
+    gen: {n: 5, conds: [raw64, icl], max_new_tokens: 64, batch_size: 16}
+analyses:
+  ablate: {blocks: [*single]}
+  ablate_sets: {blocks: [*sets]}

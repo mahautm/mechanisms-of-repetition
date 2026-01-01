@@ -1,0 +1,22 @@
+# Step 0 of every released model and seed, and random initialisations made here (init:seedK:SCHEME, see core/init.py).
+name: init_survey
+conditions: [raw32, raw64, icl]
+n: 1000
+max_new_tokens: 256
+batch_size: 128
+blocks:
+  - name: released
+    models: {pythia-14m: init, pythia-31m: init, pythia-70m: init, pythia-160m: init, pythia-410m: init, pythia-1.4b: init,
+             olmo2-0425-1b: init, olmo1b-0724: init}
+  - name: released_seeds
+    models: {pythia-14m-seed1: init, pythia-14m-seed2: init, pythia-14m-seed3: init, pythia-14m-seed4: init, pythia-14m-seed5: init, pythia-14m-seed6: init, pythia-14m-seed7: init, pythia-14m-seed8: init, pythia-14m-seed9: init,
+             pythia-31m-seed1: init, pythia-31m-seed2: init, pythia-31m-seed3: init, pythia-31m-seed4: init, pythia-31m-seed5: init, pythia-31m-seed6: init, pythia-31m-seed7: init, pythia-31m-seed8: init, pythia-31m-seed9: init,
+             pythia-70m-seed1: init, pythia-70m-seed2: init, pythia-70m-seed3: init, pythia-70m-seed4: init, pythia-70m-seed5: init, pythia-70m-seed6: init, pythia-70m-seed7: init, pythia-70m-seed8: init, pythia-70m-seed9: init,
+             pythia-160m-seed1: init, pythia-160m-seed2: init, pythia-160m-seed3: init, pythia-160m-seed4: init, pythia-160m-seed5: init, pythia-160m-seed6: init, pythia-160m-seed7: init, pythia-160m-seed8: init, pythia-160m-seed9: init,
+             pythia-410m-seed1: init, pythia-410m-seed2: init, pythia-410m-seed3: init, pythia-410m-seed4: init, pythia-410m-seed5: init, pythia-410m-seed6: init, pythia-410m-seed7: init, pythia-410m-seed8: init, pythia-410m-seed9: init}
+  - name: synthetic
+    models:
+      pythia-1.4b: ["init:seed0:orig", "init:seed0:hf"]
+      pythia-70m: ["init:seed0:orig", "init:seed0:hf"]
+      olmo2-0425-1b: ["init:seed0:ref", "init:seed0:hf"]
+      llama32-1b: init

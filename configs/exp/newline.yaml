@@ -1,0 +1,13 @@
+# The same prompts with newlines removed (raw64_nonl, icl_nonl).
+name: newline
+conditions: [raw64, icl, raw64_nonl, icl_nonl]
+n: 1000
+max_new_tokens: 256
+batch_size: 128
+blocks:
+  - name: main
+    dtypes: [float32]
+    models:
+      pythia-1.4b: [step2000, step143000]
+      olmo2-0425-1b: [stage1-step5000-tokens11B, stage1-step1907359-tokens4001B, main]
+      olmo1b-0724: [step5000-tokens10B, step1454000-tokens3048B]

@@ -1,0 +1,18 @@
+# Direct logit attribution (repetition.attribution) at the final checkpoints.
+name: attribution
+behavior: development
+analyses:
+  dla: {}
+dla:
+  conditions: [natural, icl, "null"]    # "null": the repeated token replaced by a random token of similar frequency
+  ks: [1, 2, 3]
+  icl_ks: [1, 2, 3]
+  natural_conds: [raw32, raw64]
+  direct: false
+  batch_size: 32
+  token_budget: 32768
+  split_seed: 42
+blocks:
+  - name: final
+    models: {pythia-1.4b: [step143000], olmo2-0425-1b: [stage1-step1907359-tokens4001B]}
+    fixed_seq: [none]

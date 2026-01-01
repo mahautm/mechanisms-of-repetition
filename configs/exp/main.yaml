@@ -1,0 +1,16 @@
+# 2000 prompts at every checkpoint of the grid, and ten training seeds of Pythia-410M.
+name: main
+conditions: [raw32, raw64, icl]
+n: 2000
+max_new_tokens: 256
+batch_size: 128
+blocks:
+  - name: families
+    dtypes: [float32]
+    models: {pythia-1.4b: main, pythia-70m: main, olmo2-0425-1b: main, olmo1b-0724: main}
+  - name: olmo2_released
+    dtypes: [float32]
+    models: {olmo2-0425-1b: [main]}
+  - name: seeds
+    dtypes: [float32]
+    models: {pythia-410m: seed, pythia-410m-seed1: seed, pythia-410m-seed2: seed, pythia-410m-seed3: seed, pythia-410m-seed4: seed, pythia-410m-seed5: seed, pythia-410m-seed6: seed, pythia-410m-seed7: seed, pythia-410m-seed8: seed, pythia-410m-seed9: seed}

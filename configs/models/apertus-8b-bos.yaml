@@ -1,0 +1,11 @@
+key: apertus-8b-bos
+hf_id: swiss-ai/Apertus-8B-2509
+family: llama
+tokens_per_step: 0
+pad_token_id: 3
+dtype: float32
+add_bos: true
+expect: {n_layers: 32, n_heads: 32, head_dim: 128}
+revisions: [{name: main, step: null}]
+grids:
+  final: [main]

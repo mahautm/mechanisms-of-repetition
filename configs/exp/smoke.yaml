@@ -1,0 +1,10 @@
+# Quick check of the whole pipeline on a small model (scripts/smoke_test.sh); not used in the paper.
+name: smoke
+conditions: [raw32, raw64, icl]
+n: 30
+max_new_tokens: 128
+batch_size: 30
+blocks:
+  - name: smoke
+    dtypes: [float32]
+    models: {pythia-70m: [step143000]}

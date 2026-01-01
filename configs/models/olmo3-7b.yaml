@@ -1,0 +1,11 @@
+key: olmo3-7b
+hf_id: allenai/Olmo-3-1025-7B
+family: olmo3
+tokens_per_step: 4194304
+pad_token_id: 100277
+dtype: bfloat16
+expect: {n_layers: 32, n_heads: 32}
+revisions: [stage1-step0, stage1-step1000, stage1-step5000, stage1-step7000, stage1-step10000, stage1-step100000, stage1-step143000, stage1-step1413814, {name: main, step: null}]
+grids:
+  development: [stage1-step0, stage1-step1000, stage1-step10000, stage1-step100000, stage1-step1413814]
+  final: [main]

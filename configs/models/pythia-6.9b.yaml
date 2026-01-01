@@ -1,0 +1,12 @@
+key: pythia-6.9b
+hf_id: EleutherAI/pythia-6.9b
+family: gpt_neox
+tokens_per_step: 2097152
+main_step: 143000
+warmup_steps: 1430
+pad_token_id: 1
+dtype: float32
+expect: {n_layers: 32, n_heads: 32, head_dim: 128}
+revisions: [step143000]
+grids:
+  final: [step143000]

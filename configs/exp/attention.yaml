@@ -1,0 +1,30 @@
+# Attention by token class, and head-type scores (repetition.attention).
+name: attention
+behavior: {exp: development, len: 256, n: 1000, decoding: greedy, pool: prompts/minipile_pool.parquet}
+attention:
+  conds: [raw64, icl]
+  n_prompts: 1000
+  batch_size: 16
+  n_boot: 1000
+  seed: 0
+  alpha: 0.05
+heads:
+  n_rand: 256
+  rand_len: 64
+  n_nat: 500
+  seed: 0
+  batch_size: 32
+  n_boot: 1000
+  alpha: 0.05
+blocks:
+  - &focus
+    name: shared
+    dtypes: [float32]
+    models: {pythia-1.4b: shared, olmo2-0425-1b: shared}
+  - &heads
+    name: heads
+    dtypes: [float32]
+    models: {pythia-1.4b: [step0, step1000, step2000, step10000, step36000, step143000], olmo2-0425-1b: shared}
+analyses:
+  attn_focus: {blocks: [*focus]}
+  head_types: {blocks: [*heads]}

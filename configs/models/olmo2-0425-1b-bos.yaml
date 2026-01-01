@@ -1,0 +1,42 @@
+key: olmo2-0425-1b-bos
+hf_id: allenai/OLMo-2-0425-1B
+hf_id_early: allenai/OLMo-2-0425-1B-early-training
+family: olmo2
+tokens_per_step: 2097152
+pad_token_id: 100277
+dtype: bfloat16
+add_bos: true
+warmup_steps: null
+expect: {n_layers: 16, n_heads: 16, head_dim: 128}
+revisions:
+  - stage1-step0-tokens0B
+  - {name: stage1-step0-tokens0B@early, repo: allenai/OLMo-2-0425-1B-early-training}
+  - stage1-step300-tokens1B
+  - {name: stage1-step1000-tokens3B, repo: allenai/OLMo-2-0425-1B-early-training}
+  - {name: stage1-step2000-tokens5B, repo: allenai/OLMo-2-0425-1B-early-training}
+  - {name: stage1-step3000-tokens7B, repo: allenai/OLMo-2-0425-1B-early-training}
+  - {name: stage1-step5000-tokens11B, repo: allenai/OLMo-2-0425-1B-early-training}
+  - {name: stage1-step7000-tokens15B, repo: allenai/OLMo-2-0425-1B-early-training}
+  - stage1-step10000-tokens21B
+  - stage1-step20000-tokens42B
+  - {name: stage1-step36000-tokens76B, repo: allenai/OLMo-2-0425-1B-early-training}
+  - stage1-step70000-tokens147B
+  - stage1-step100000-tokens210B
+  - stage1-step140000-tokens294B
+  - stage1-step480000-tokens1007B
+  - stage1-step950000-tokens1993B
+  - stage1-step1907359-tokens4001B
+  - {name: main, step: null}
+  - "init:seed0:hf"
+  - "init:seed0:ref"
+  - {name: stage1-step4000-tokens9B, repo: allenai/OLMo-2-0425-1B-early-training}
+  - {name: stage1-step8000-tokens17B, repo: allenai/OLMo-2-0425-1B-early-training}
+  - stage1-step50000-tokens105B
+  - stage1-step120000-tokens252B
+  - stage1-step300000-tokens630B
+grids:
+  main: [stage1-step0-tokens0B, stage1-step300-tokens1B, stage1-step1000-tokens3B, stage1-step2000-tokens5B, stage1-step3000-tokens7B, stage1-step4000-tokens9B, stage1-step5000-tokens11B, stage1-step7000-tokens15B, stage1-step8000-tokens17B, stage1-step10000-tokens21B, stage1-step20000-tokens42B, stage1-step36000-tokens76B, stage1-step50000-tokens105B, stage1-step70000-tokens147B, stage1-step100000-tokens210B, stage1-step120000-tokens252B, stage1-step140000-tokens294B, stage1-step300000-tokens630B, stage1-step480000-tokens1007B, stage1-step950000-tokens1993B, stage1-step1907359-tokens4001B]
+  development: [stage1-step0-tokens0B, stage1-step300-tokens1B, stage1-step1000-tokens3B, stage1-step2000-tokens5B, stage1-step5000-tokens11B, stage1-step10000-tokens21B, stage1-step20000-tokens42B, stage1-step36000-tokens76B, stage1-step70000-tokens147B, stage1-step140000-tokens294B, stage1-step1907359-tokens4001B, main]
+  shared: [stage1-step0-tokens0B, stage1-step1000-tokens3B, stage1-step5000-tokens11B, stage1-step36000-tokens76B, stage1-step1907359-tokens4001B]
+  final: [main]
+  init: [stage1-step0-tokens0B]

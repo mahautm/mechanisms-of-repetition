@@ -1,0 +1,19 @@
+# Sampling and repetition penalties, an early and the final checkpoint of three models.
+name: decoding
+conditions: [raw32, raw64, icl]
+n: 1000
+max_new_tokens: 256
+batch_size: 128
+blocks:
+  - name: arms
+    dtypes: [float32]
+    models: {pythia-1.4b: [step1000, step143000], olmo2-0425-1b: [stage1-step2000-tokens5B, stage1-step1907359-tokens4001B],
+             olmo1b-0724: [step1000-tokens2B, main]}
+    decodings: [{}, {do_sample: true, top_p: 0.5, seed: 0}, {do_sample: true, top_p: 0.5, seed: 1}, {do_sample: true, top_p: 0.5, seed: 2},
+                {do_sample: true, top_p: 0.9, seed: 0}, {do_sample: true, top_p: 0.9, seed: 1}, {do_sample: true, top_p: 0.9, seed: 2},
+                {do_sample: true, top_p: 1.0, seed: 0}, {do_sample: true, top_p: 1.0, seed: 1}, {do_sample: true, top_p: 1.0, seed: 2},
+                {repetition_penalty: 1.2}, {no_repeat_ngram_size: 3}]
+  - name: early_sampling
+    dtypes: [float32]
+    models: {pythia-1.4b: [step64, step512]}
+    decodings: [{}, {do_sample: true, seed: 0}, {do_sample: true, seed: 1}, {do_sample: true, seed: 2}]

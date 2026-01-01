@@ -1,0 +1,21 @@
+# Final checkpoints, 1000 new tokens. Models named *-bos are run with a start-of-text token.
+name: table1
+conditions: [raw32, raw64, icl]
+n: 1000
+max_new_tokens: 1000
+batch_size: 64
+blocks:
+  - name: small
+    dtypes: [float32]
+    models: {pythia-70m: final, pythia-1.4b: final, olmo1b-0724: final, olmo2-0425-1b: final, llama32-1b: final}
+  - name: large
+    dtypes: [float32]
+    batch_size: 24
+    models: {pythia-6.9b: final, olmo2-1124-7b: final, apertus-8b: final}
+  - name: small_start_token
+    dtypes: [float32]
+    models: {pythia-1.4b-bos: final, olmo1b-0724-bos: final, olmo2-0425-1b-bos: final, llama32-1b-bos: final}
+  - name: large_start_token
+    dtypes: [float32]
+    batch_size: 24
+    models: {apertus-8b-bos: final}

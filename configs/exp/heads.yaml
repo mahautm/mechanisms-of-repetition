@@ -1,0 +1,200 @@
+# Head ablations (repetition.ablate). `ablate`: one head at a time (Fig 2). `ablate_sets`: sets of heads, ranked with the
+# single-head results on half of the prompts and tested on the other half; run it after `ablate`.
+name: heads
+behavior: {exp: development, len: 256, n: 1000, decoding: greedy, pool: prompts/minipile_pool.parquet}
+blocks:
+  - &mean_pythia
+    name: mean_pythia
+    kind: ablate
+    dtypes: [float32]
+    models: {pythia-1.4b: [step0, step1000, step2000, step5000, step10000, step36000, step143000]}
+    modes: [mean]
+    layer_chunk: 4
+    n_prompts: 1000
+    n_ref: 500                     # mean over the 500 pool prompts after the scored ones
+    ref_conds: [raw64]
+  - &mean_olmo2
+    name: mean_olmo2
+    kind: ablate
+    dtypes: [float32]
+    models: {olmo2-0425-1b: shared}
+    modes: [mean]
+    layer_chunk: 4
+    n_prompts: 1000
+    n_ref: 500                     # mean over the 500 pool prompts after the scored ones
+    ref_conds: [raw64]
+  - &mean_pythia_70m
+    name: mean_pythia_70m
+    kind: ablate
+    dtypes: [float32]
+    models: {pythia-70m: [step0, step1000, step5000, step10000, step100000, step143000]}
+    modes: [mean]
+    layer_chunk: 6
+    n_prompts: 1000
+    n_ref: 500                     # mean over the 500 pool prompts after the scored ones
+    ref_conds: [raw64]
+  - &mean_olmo1
+    name: mean_olmo1
+    kind: ablate
+    dtypes: [float32]
+    models: {olmo1b-0724: [step0-tokens0B, step1000-tokens2B, step5000-tokens10B, step36000-tokens75B, step1454000-tokens3048B]}
+    modes: [mean]
+    layer_chunk: 4
+    n_prompts: 1000
+    n_ref: 500                     # mean over the 500 pool prompts after the scored ones
+    ref_conds: [raw64]
+  - &zero_pythia
+    name: zero_pythia
+    kind: ablate
+    dtypes: [float32]
+    models: {pythia-1.4b: [step0, step1000, step2000, step10000, step36000, step143000]}
+    modes: [zero]
+    layer_chunk: 4
+    n_prompts: 1000
+  - &zero_olmo2
+    name: zero_olmo2
+    kind: ablate
+    dtypes: [float32]
+    models: {olmo2-0425-1b: shared}
+    modes: [zero]
+    layer_chunk: 4
+    n_prompts: 1000
+  - &zero_pythia_70m
+    name: zero_pythia_70m
+    kind: ablate
+    dtypes: [float32]
+    models: {pythia-70m: [step0, step1000, step5000, step10000, step100000, step143000]}
+    modes: [zero]
+    layer_chunk: 6
+    n_prompts: 1000
+  - &over_training
+    name: over_training
+    kind: topk
+    dtypes: [float32]
+    models: {pythia-1.4b: [step1000, step5000, step36000, step143000],
+             olmo2-0425-1b: [stage1-step1000-tokens3B, stage1-step5000-tokens11B, stage1-step36000-tokens76B, stage1-step1907359-tokens4001B]}
+    modes: [mean]
+    ks: [4, 16, 32, 64]
+    n_random: 2
+    n_random_lm: 3
+    n_ref: 500
+    ref_conds: [raw64]
+    score: {mode: mean, condition: icl, ks: [1, 2, 3], split: A}
+    n_prompts: 1000
+    gen: {n: 500, conds: [raw32, raw64, icl], max_new_tokens: 256, batch_size: 128, save_gen: true}
+    ppl: true
+  - &natural_mean
+    name: natural_mean
+    kind: topk
+    dtypes: [float32]
+    models: {pythia-1.4b: final}
+    modes: [mean]
+    ks: [1, 2, 4, 8, 16, 32]
+    n_random: 3
+    n_random_lm: 0
+    n_ref: 500
+    ref_conds: [raw64]
+    score: {mode: zero, condition: natural, ks: [1, 2, 3], split: A}
+    n_prompts: 1000
+    gen: {n: 500, conds: [raw32, raw64, icl], max_new_tokens: 256, batch_size: 128}
+    ppl: true
+  - &natural_zero
+    name: natural_zero
+    kind: topk
+    dtypes: [float32]
+    models: {pythia-1.4b: final}
+    modes: [zero]
+    ks: [1, 2, 4, 8, 16, 32]
+    n_random: 5
+    n_random_lm: 3
+    score: {mode: zero, condition: natural, ks: [1, 2, 3], split: A}
+    n_prompts: 1000
+    gen: {n: 500, conds: [raw32, raw64, icl], max_new_tokens: 256, batch_size: 128}
+    ppl: true
+  - &natural_zero_large
+    name: natural_zero_large
+    kind: topk
+    dtypes: [float32]
+    models: {pythia-1.4b: final}
+    modes: [zero]
+    ks: [64, 128]
+    n_random: 3
+    n_random_lm: 3
+    score: {mode: zero, condition: natural, ks: [1, 2, 3], split: A}
+    n_prompts: 1000
+    gen: {n: 500, conds: [raw32, raw64, icl], max_new_tokens: 256, batch_size: 128}
+    ppl: true
+  - &copying_zero
+    name: copying_zero
+    kind: topk
+    dtypes: [float32]
+    models: {pythia-1.4b: final}
+    modes: [zero]
+    ks: [1, 2, 4, 8, 16, 32]
+    n_random: 5
+    n_random_lm: 3
+    score: {mode: zero, condition: icl, ks: [1, 2, 3], split: A}
+    n_prompts: 1000
+    gen: {n: 500, conds: [raw32, raw64, icl], max_new_tokens: 256, batch_size: 128}
+    ppl: true
+  - &copying_zero_large
+    name: copying_zero_large
+    kind: topk
+    dtypes: [float32]
+    models: {pythia-1.4b: final}
+    modes: [zero]
+    ks: [64, 128]
+    n_random: 3
+    n_random_lm: 3
+    score: {mode: zero, condition: icl, ks: [1, 2, 3], split: A}
+    n_prompts: 1000
+    gen: {n: 500, conds: [raw32, raw64, icl], max_new_tokens: 256, batch_size: 128}
+    ppl: true
+  - &natural_olmo2
+    name: natural_olmo2
+    kind: topk
+    dtypes: [float32]
+    models: {olmo2-0425-1b: [stage1-step5000-tokens11B, stage1-step1907359-tokens4001B]}
+    modes: [mean]
+    ks: [1, 2, 4, 8, 16, 32]
+    n_random: 3
+    n_random_lm: 2
+    n_ref: 500
+    ref_conds: [raw64]
+    score: {mode: mean, condition: natural, ks: [1, 2, 3], split: A}
+    n_prompts: 1000
+    gen: {n: 500, conds: [raw32, raw64, icl], max_new_tokens: 256, batch_size: 128}
+    ppl: true
+  - &copying_olmo2
+    name: copying_olmo2
+    kind: topk
+    dtypes: [float32]
+    models: {olmo2-0425-1b: [stage1-step5000-tokens11B, stage1-step1907359-tokens4001B]}
+    modes: [mean]
+    ks: [1, 2, 4, 8, 16, 32]
+    n_random: 3
+    n_random_lm: 2
+    n_ref: 500
+    ref_conds: [raw64]
+    score: {mode: mean, condition: icl, ks: [1, 2, 3], split: A}
+    n_prompts: 1000
+    gen: {n: 500, conds: [raw32, raw64, icl], max_new_tokens: 256, batch_size: 128}
+    ppl: true
+  - &copying_olmo2_large
+    name: copying_olmo2_large
+    kind: topk
+    dtypes: [float32]
+    models: {olmo2-0425-1b: [stage1-step1907359-tokens4001B]}
+    modes: [mean, zero]
+    ks: [32, 43, 64]
+    n_random: 3
+    n_random_lm: 3
+    n_ref: 500
+    ref_conds: [raw64]
+    score: {mode: mean, condition: icl, ks: [1, 2, 3], split: A}
+    n_prompts: 1000
+    gen: {n: 500, conds: [raw32, raw64, icl], max_new_tokens: 256, batch_size: 128, save_gen: true}
+    ppl: true
+analyses:
+  ablate: {blocks: [*mean_pythia, *mean_olmo2, *mean_pythia_70m, *mean_olmo1, *zero_pythia, *zero_olmo2, *zero_pythia_70m]}
+  ablate_sets: {blocks: [*over_training, *natural_mean, *natural_zero, *natural_zero_large, *copying_zero, *copying_zero_large, *natural_olmo2, *copying_olmo2, *copying_olmo2_large]}

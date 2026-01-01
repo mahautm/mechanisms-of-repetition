@@ -1,0 +1,10 @@
+key: llama32-1b
+hf_id: meta-llama/Llama-3.2-1B
+family: llama
+tokens_per_step: 0
+pad_token_id: 128004
+dtype: bfloat16
+revisions: ["init:seed0:hf", "init:seed1:hf", "init:seed2:hf", "init:seed3:hf", "init:seed4:hf", main]
+grids:
+  init: ["init:seed0:hf", "init:seed1:hf", "init:seed2:hf", "init:seed3:hf", "init:seed4:hf"]
+  final: [main]

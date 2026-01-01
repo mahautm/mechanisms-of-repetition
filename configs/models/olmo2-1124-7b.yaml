@@ -1,0 +1,10 @@
+key: olmo2-1124-7b
+hf_id: allenai/OLMo-2-1124-7B
+family: olmo2
+tokens_per_step: 4194304
+pad_token_id: 100277
+dtype: float32
+expect: {n_layers: 32, n_heads: 32, head_dim: 128}
+revisions: [{name: main, step: null}]
+grids:
+  final: [main]

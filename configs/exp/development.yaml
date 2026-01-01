@@ -1,0 +1,31 @@
+# Repetition over training: Fig 1, the appendix figure with six models, and the generations that the per-head analyses read.
+name: development
+conditions: [raw32, raw64, icl]
+n: 1000
+max_new_tokens: 256
+batch_size: 128
+blocks:
+  - name: models
+    dtypes: [float32]
+    models: {pythia-1.4b: development, olmo2-0425-1b: development, olmo1b-0724: development,
+             pythia-410m: seed, pythia-410m-seed1: seed, pythia-410m-seed2: seed}
+  - name: fig1_steps
+    dtypes: [float32]
+    models:
+      pythia-70m: [step0, step1000, step5000, step7000, step10000, step100000, step143000]
+      pythia-410m: [step7000, step100000]
+      pythia-1.4b: [step7000, step100000]
+      olmo1b-0724: [step7000-tokens14B, step100000-tokens209B, step143000-tokens299B]
+      olmo2-0425-1b: [stage1-step7000-tokens15B, stage1-step100000-tokens210B]
+  - name: olmo3
+    dtypes: [float32]
+    batch_size: 64
+    models: {olmo3-7b: development}
+  - name: olmo3_fig1_steps
+    dtypes: [float32]
+    batch_size: 64
+    models: {olmo3-7b: [stage1-step5000, stage1-step7000, stage1-step143000]}
+  - name: sampling_at_initialisation
+    dtypes: [float32]
+    models: {pythia-1.4b: "development:2", olmo2-0425-1b: "development:2", olmo1b-0724: "development:2"}
+    decodings: [{}, {do_sample: true, seed: 0}, {do_sample: true, seed: 1}, {do_sample: true, seed: 2}]

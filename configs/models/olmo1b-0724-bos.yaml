@@ -1,0 +1,19 @@
+key: olmo1b-0724-bos
+hf_id: allenai/OLMo-1B-0724-hf
+family: olmo
+tokens_per_step: 2097152
+main_step: 1454000
+pad_token_id: 1
+dtype: bfloat16
+add_bos: true
+bos_token_id: 50279
+warmup_steps: null
+expect: {n_layers: 16, n_heads: 16, head_dim: 128}
+revisions: [step0-tokens0B, step1000-tokens2B, step2000-tokens4B, step5000-tokens10B, step7000-tokens14B, step10000-tokens20B,
+            step20000-tokens41B, step36000-tokens75B, step3000-tokens6B, step4000-tokens8B, step8000-tokens16B, step50000-tokens104B, step120000-tokens251B, step300000-tokens628B, step72000-tokens150B, step100000-tokens209B, step143000-tokens299B, step144000-tokens301B,
+            step477000-tokens1000B, step954000-tokens2000B, step1454000-tokens3048B, main, "init:seed0:hf", "init:seed0:ref"]
+grids:
+  main: [step0-tokens0B, step1000-tokens2B, step2000-tokens4B, step3000-tokens6B, step4000-tokens8B, step5000-tokens10B, step7000-tokens14B, step8000-tokens16B, step10000-tokens20B, step20000-tokens41B, step36000-tokens75B, step50000-tokens104B, step72000-tokens150B, step100000-tokens209B, step120000-tokens251B, step143000-tokens299B, step300000-tokens628B, step477000-tokens1000B, step954000-tokens2000B, step1454000-tokens3048B]
+  development: [step0-tokens0B, step1000-tokens2B, step2000-tokens4B, step5000-tokens10B, step10000-tokens20B, step20000-tokens41B, step36000-tokens75B, step3000-tokens6B, step4000-tokens8B, step8000-tokens16B, step50000-tokens104B, step120000-tokens251B, step300000-tokens628B, step72000-tokens150B, step144000-tokens301B, step1454000-tokens3048B]
+  final: [main]
+  init: [step0-tokens0B]

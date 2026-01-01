@@ -1,0 +1,11 @@
+# 1000 new tokens at intermediate checkpoints.
+name: long1000
+conditions: [raw32, raw64, icl]
+n: 1000
+max_new_tokens: 1000
+batch_size: 64
+blocks:
+  - name: mid
+    dtypes: [float32]
+    models: {pythia-1.4b: [step5000, step36000], olmo2-0425-1b: [stage1-step5000-tokens11B, stage1-step36000-tokens76B, stage1-step1907359-tokens4001B],
+             olmo1b-0724: [step5000-tokens10B, step36000-tokens75B]}

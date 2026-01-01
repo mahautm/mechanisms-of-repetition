@@ -1,0 +1,242 @@
+repository,branch,commit,training_step,experiments
+EleutherAI/pythia-1.4b,step0,ae04bdc1923b877cf65aee9da264d30555f011ab,0,development (2000 prompts); development and per-head analyses (1000 prompts); initialization survey
+EleutherAI/pythia-1.4b,step1,3688cf9b0f63e5cbb5998c6a5372b4231f0df25f,1,development and per-head analyses (1000 prompts)
+EleutherAI/pythia-1.4b,step2,2b66c2ffc801ad6e7dc37f5dab7295dc85148077,2,development (2000 prompts)
+EleutherAI/pythia-1.4b,step4,e3d7769a74baf96924458e0389335ee036d29e4b,4,development (2000 prompts)
+EleutherAI/pythia-1.4b,step8,d71deeaa44fab2601a726d6113617f6d02162029,8,development (2000 prompts)
+EleutherAI/pythia-1.4b,step16,cdb988a660a82a3dd3b3707cd2c1168443eefffe,16,development (2000 prompts)
+EleutherAI/pythia-1.4b,step32,981669acc761138eb959ec99ce07331df71c1a97,32,development (2000 prompts)
+EleutherAI/pythia-1.4b,step64,b41b757a3d749cbfb9558e1ea46676a4f15afc01,64,decoding; development (2000 prompts); development and per-head analyses (1000 prompts)
+EleutherAI/pythia-1.4b,step128,9a5e4ba9ae5d81dbaa5c44edeb64f4cb9d2feb8e,128,development (2000 prompts)
+EleutherAI/pythia-1.4b,step256,2ab90f690dd8ef9c52c061c0f43b584ac56b4430,256,development (2000 prompts)
+EleutherAI/pythia-1.4b,step512,c42605265af8e9c36dd9a93bd4be04b73111d886,512,decoding; development (2000 prompts); development and per-head analyses (1000 prompts)
+EleutherAI/pythia-1.4b,step1000,4ccfb66b5ff79d332c69d5182d88d8de8b3441d3,1000,decoding; development (2000 prompts); development and per-head analyses (1000 prompts)
+EleutherAI/pythia-1.4b,step2000,e12c050231d0990e07cdfa54506cb1e69a9657e4,2000,development (2000 prompts); development and per-head analyses (1000 prompts); newline removal
+EleutherAI/pythia-1.4b,step3000,05a37d54b83707bc973d036a597961e68cd22415,3000,development (2000 prompts)
+EleutherAI/pythia-1.4b,step4000,e27c7a8944677b79afa3da836d8be00346511c9f,4000,development (2000 prompts)
+EleutherAI/pythia-1.4b,step5000,7ca9aa97a395d64d70a41dd4f9b7bc7a806a6ba3,5000,development (2000 prompts); development and per-head analyses (1000 prompts); longer generations
+EleutherAI/pythia-1.4b,step7000,883d01dd632bf5e914556c5471d15cbb95a6e173,7000,development (2000 prompts); development and per-head analyses (1000 prompts)
+EleutherAI/pythia-1.4b,step8000,772eca29f926856669a401fc662cc199f04352ce,8000,development (2000 prompts)
+EleutherAI/pythia-1.4b,step10000,31e142a47cce40baebba69ab40e7612409e4ce40,10000,development (2000 prompts); development and per-head analyses (1000 prompts)
+EleutherAI/pythia-1.4b,step20000,540cdfcdd0deea8c6e16b07e6eeac81bea78edee,20000,development (2000 prompts); development and per-head analyses (1000 prompts)
+EleutherAI/pythia-1.4b,step36000,c05e6e8a31f8c9323ed8e6318b7139338ee4e972,36000,development (2000 prompts); development and per-head analyses (1000 prompts); longer generations
+EleutherAI/pythia-1.4b,step50000,80f3f0fae1bb97e8e1d9c8e2ff96d213c107eb0c,50000,development (2000 prompts)
+EleutherAI/pythia-1.4b,step71000,0e05b0eb5171f830a28d7e676e93a644d6c6522d,71000,development (2000 prompts); development and per-head analyses (1000 prompts)
+EleutherAI/pythia-1.4b,step100000,4643e5c8d2ca50aee430ef3f4405e9421b7f76c3,100000,development (2000 prompts); development and per-head analyses (1000 prompts)
+EleutherAI/pythia-1.4b,step120000,4e056d657ceede13435146a8126bbf7bda0a1b0e,120000,development (2000 prompts)
+EleutherAI/pythia-1.4b,step143000,9cc5c8c8148a4e0115d9e29c6b4f21124cfe748a,143000,decoding; development (2000 prompts); development and per-head analyses (1000 prompts); final-checkpoint table; newline removal
+EleutherAI/pythia-14m,step0,56079904bb80b7f36d3b794089f146e7a4d6efae,0,initialization survey
+EleutherAI/pythia-14m-seed1,step0,322fbe766b2a11f41f91b60d93bb282da3b1d236,0,initialization survey
+EleutherAI/pythia-14m-seed2,step0,5afa91df25a7a6d9738dfcec5cd93aa3b7f6e60d,0,initialization survey
+EleutherAI/pythia-14m-seed3,step0,c1228c31391f092c289877cf2d9e37369b7a6076,0,initialization survey
+EleutherAI/pythia-14m-seed4,step0,3d1f08abcb7bbea0085dbeaeda29aa97ec1aca18,0,initialization survey
+EleutherAI/pythia-14m-seed5,step0,a5c04d208d8cbc669c57ca6a9615dad5f725a7dd,0,initialization survey
+EleutherAI/pythia-14m-seed6,step0,27dc888531d6f9ba863ade7fe0483ae29c3837db,0,initialization survey
+EleutherAI/pythia-14m-seed7,step0,976ec2441ba303c565f92bc178a11f1fb338f6b4,0,initialization survey
+EleutherAI/pythia-14m-seed8,step0,a58a2ee99eae6a8babc471d9c81bb2fbe7eea512,0,initialization survey
+EleutherAI/pythia-14m-seed9,step0,4bcb9a7772616d8e52e30b4a8032078c4a756704,0,initialization survey
+EleutherAI/pythia-160m,step0,0cf035e7d55e9b2fbec7f2db0c0c32670146b9b1,0,initialization survey
+EleutherAI/pythia-160m-seed1,step0,e0512b7e8a9dad09e681ba0b8aa3e1d59be02f58,0,initialization survey
+EleutherAI/pythia-160m-seed2,step0,67161ff839bd4e0cd21868ea8096d533576ef6e9,0,initialization survey
+EleutherAI/pythia-160m-seed3,step0,df109a7fbb0c737d7e1ee0168adb0e130de8c867,0,initialization survey
+EleutherAI/pythia-160m-seed4,step0,e54d58da3138e1383c8073dbc453a45e7f06539e,0,initialization survey
+EleutherAI/pythia-160m-seed5,step0,75f455dab321e7262cbb46f129860a9081cd5635,0,initialization survey
+EleutherAI/pythia-160m-seed6,step0,adadbe8bcdf570e3cba70b94883d39f0a214b07c,0,initialization survey
+EleutherAI/pythia-160m-seed7,step0,abcb7b37f724da82f64bda56a7b976dd722aff57,0,initialization survey
+EleutherAI/pythia-160m-seed8,step0,181b04754c992326dc51c46d71e5651d786ece98,0,initialization survey
+EleutherAI/pythia-160m-seed9,step0,2d94345f06f80ec9d99c08fbd9c910b8d9fb6861,0,initialization survey
+EleutherAI/pythia-31m,step0,6c31e2ad5cd19cbd49bff6f9cb44a4666cdb9d3b,0,initialization survey
+EleutherAI/pythia-31m-seed1,step0,bc1c68f1ae01996954daa73181f148cee3848f2c,0,initialization survey
+EleutherAI/pythia-31m-seed2,step0,c8b172b58f1f2e2c9dcb689ea40346f54257f1c3,0,initialization survey
+EleutherAI/pythia-31m-seed3,step0,df99137391db29c38d2ffb1b44aab71a75da347a,0,initialization survey
+EleutherAI/pythia-31m-seed4,step0,4b1d6af946a1f1f0f9386f53a497f362724b5127,0,initialization survey
+EleutherAI/pythia-31m-seed5,step0,741b6bfae2f68a32f2606ebe54730e7a6158bd53,0,initialization survey
+EleutherAI/pythia-31m-seed6,step0,02cae380a58198eaafbce40a9a51cac01596e858,0,initialization survey
+EleutherAI/pythia-31m-seed7,step0,e46660d9f239a1e6522eecbae2d37a746a18f662,0,initialization survey
+EleutherAI/pythia-31m-seed8,step0,681987d97c1801906c2d8ba2fe39b7403c2a4227,0,initialization survey
+EleutherAI/pythia-31m-seed9,step0,3fa0fcca72665e019e36c950b2aecc0ab1bcfa16,0,initialization survey
+EleutherAI/pythia-410m,step0,8bba10b3d3588a20deaaeacca9efc46a680ca91d,0,development (2000 prompts); development and per-head analyses (1000 prompts); initialization survey
+EleutherAI/pythia-410m,step1,0fe7c663f607c0a03e1a093e91442b28b8e3facc,1,development and per-head analyses (1000 prompts)
+EleutherAI/pythia-410m,step64,3da88c26b003ce4b2511b9b0f0de5751dd9bfd36,64,development (2000 prompts); development and per-head analyses (1000 prompts)
+EleutherAI/pythia-410m,step512,c34decdeaf02e4b2afd98c6bfd9ab2b094964c27,512,development (2000 prompts); development and per-head analyses (1000 prompts)
+EleutherAI/pythia-410m,step1000,1091939841611a37efe2bdfdf2bfd4f7778b0b0c,1000,development (2000 prompts); development and per-head analyses (1000 prompts)
+EleutherAI/pythia-410m,step5000,4eecbaebb4033b699fa6ad40f614a035285968c6,5000,development (2000 prompts); development and per-head analyses (1000 prompts)
+EleutherAI/pythia-410m,step7000,56bd5599961f5f20b21ef891c15e89a82bcaa88d,7000,development and per-head analyses (1000 prompts)
+EleutherAI/pythia-410m,step10000,b012a9e9f9f1da2856656638b545c2a443227022,10000,development (2000 prompts); development and per-head analyses (1000 prompts)
+EleutherAI/pythia-410m,step36000,2cbeb3d7ccc819b2a2a71852e1c117c051b89cef,36000,development (2000 prompts); development and per-head analyses (1000 prompts)
+EleutherAI/pythia-410m,step71000,67d22c3a875027c7b807e0d8a9c2b138c69d1f00,71000,development (2000 prompts); development and per-head analyses (1000 prompts)
+EleutherAI/pythia-410m,step100000,4a1a51bcc7904dd0ea23a6c75b04c12a244d458e,100000,development and per-head analyses (1000 prompts)
+EleutherAI/pythia-410m,step143000,bba6a464f54bbf08fc174cfb351d9794d58af21d,143000,development (2000 prompts); development and per-head analyses (1000 prompts)
+EleutherAI/pythia-410m-seed1,step0,4aa96ad7344b88d2a3e190d48499e37770c43556,0,development (2000 prompts); development and per-head analyses (1000 prompts); initialization survey
+EleutherAI/pythia-410m-seed1,step1,1bae1d6b538312de3555a8d21566da2925d019e5,1,development and per-head analyses (1000 prompts)
+EleutherAI/pythia-410m-seed1,step64,c874c37beffc4a296d064576895531df7a09e279,64,development (2000 prompts); development and per-head analyses (1000 prompts)
+EleutherAI/pythia-410m-seed1,step512,030a513e0b684c639253df21eb9c49437d8ba7ff,512,development (2000 prompts); development and per-head analyses (1000 prompts)
+EleutherAI/pythia-410m-seed1,step1000,7e02c7e50950e28b99125696eaa1fe08078251c5,1000,development (2000 prompts); development and per-head analyses (1000 prompts)
+EleutherAI/pythia-410m-seed1,step5000,71aab5e57088368d747fe445fbaa773fa6a1b326,5000,development (2000 prompts); development and per-head analyses (1000 prompts)
+EleutherAI/pythia-410m-seed1,step10000,5d6d3e2dd3f3f1403a3810af8d8dea85fe2c5b33,10000,development (2000 prompts); development and per-head analyses (1000 prompts)
+EleutherAI/pythia-410m-seed1,step36000,4e76b6f3f1ec05da8939d7208377537a45583f44,36000,development (2000 prompts); development and per-head analyses (1000 prompts)
+EleutherAI/pythia-410m-seed1,step71000,25df1d7c7da3e9a08725a4a718769cff497b6fb3,71000,development (2000 prompts); development and per-head analyses (1000 prompts)
+EleutherAI/pythia-410m-seed1,step143000,a77e7d87906f1c77138c009121f9d6439144663c,143000,development (2000 prompts); development and per-head analyses (1000 prompts)
+EleutherAI/pythia-410m-seed2,step0,623c37c02909555e121370a154a784e51256f707,0,development (2000 prompts); development and per-head analyses (1000 prompts); initialization survey
+EleutherAI/pythia-410m-seed2,step1,fe78f5a64e1a279a02adf1959810c35152bea151,1,development and per-head analyses (1000 prompts)
+EleutherAI/pythia-410m-seed2,step64,7c0d191f4d03614b52f2201f23d4e5434748a891,64,development (2000 prompts); development and per-head analyses (1000 prompts)
+EleutherAI/pythia-410m-seed2,step512,a2431527ccbb8ab41a53d37b45419450ad86ccad,512,development (2000 prompts); development and per-head analyses (1000 prompts)
+EleutherAI/pythia-410m-seed2,step1000,ca37d8c7981bf7314bddc13658b87212db1d86a9,1000,development (2000 prompts); development and per-head analyses (1000 prompts)
+EleutherAI/pythia-410m-seed2,step5000,702b3c77a0301faa2a6b3710416e4f5f239eb353,5000,development (2000 prompts); development and per-head analyses (1000 prompts)
+EleutherAI/pythia-410m-seed2,step10000,3f719e0022d66a01239c9f798feb6cac898eb60e,10000,development (2000 prompts); development and per-head analyses (1000 prompts)
+EleutherAI/pythia-410m-seed2,step36000,00158ebc6352b9ee7d6af824e625fdf583a0ff5f,36000,development (2000 prompts); development and per-head analyses (1000 prompts)
+EleutherAI/pythia-410m-seed2,step71000,1ddef9331b289511ea7bf4b7b9304c2c8e444ef4,71000,development (2000 prompts); development and per-head analyses (1000 prompts)
+EleutherAI/pythia-410m-seed2,step143000,8f8a4fabfcd5f2504ee550cb33771760d6cec419,143000,development (2000 prompts); development and per-head analyses (1000 prompts)
+EleutherAI/pythia-410m-seed3,step0,e52f3a11137d627442a81b38faecc0eeb24a833b,0,development (2000 prompts); initialization survey
+EleutherAI/pythia-410m-seed3,step64,0d482d97c3f7ddba633663e54f2207fdcca17432,64,development (2000 prompts)
+EleutherAI/pythia-410m-seed3,step512,93283006a7e22c3c63f9d9e97d45b9e3555470d6,512,development (2000 prompts)
+EleutherAI/pythia-410m-seed3,step1000,89b05ff83d573565ae181781048d53134c469079,1000,development (2000 prompts)
+EleutherAI/pythia-410m-seed3,step5000,b9c40c92bf758a3885d989611167981c44d2eabb,5000,development (2000 prompts)
+EleutherAI/pythia-410m-seed3,step10000,c5570ba4842f6efc9aa1b708731aa6e09ed40832,10000,development (2000 prompts)
+EleutherAI/pythia-410m-seed3,step36000,1f7ea7aa5f074a19cdb8d6438f85712ff8227366,36000,development (2000 prompts)
+EleutherAI/pythia-410m-seed3,step71000,cbbc30338a1eda15a234036dd91b2fe29a2b4367,71000,development (2000 prompts)
+EleutherAI/pythia-410m-seed3,step143000,83438f87adb388fb205a83ad516e3b349b5cfcba,143000,development (2000 prompts)
+EleutherAI/pythia-410m-seed4,step0,03082e6df364e56acc417a94da7d1435ffee0a0c,0,development (2000 prompts); initialization survey
+EleutherAI/pythia-410m-seed4,step64,2ff7102c494e5d037a5ac05ce0f8af5676959551,64,development (2000 prompts)
+EleutherAI/pythia-410m-seed4,step512,da2768c3e8df751a9820484e3b54c6b18e5010a6,512,development (2000 prompts)
+EleutherAI/pythia-410m-seed4,step1000,6e5aafa8d734d99e84806939ba9b4436a927011a,1000,development (2000 prompts)
+EleutherAI/pythia-410m-seed4,step5000,5139b66c634cbe82aa5c35df921321dcb56c8a6c,5000,development (2000 prompts)
+EleutherAI/pythia-410m-seed4,step10000,10405c1946e8e1f5dbeefefb758ab94095782d50,10000,development (2000 prompts)
+EleutherAI/pythia-410m-seed4,step36000,86eb917cf12275cc9c3cdb53ffaeef45d3107b67,36000,development (2000 prompts)
+EleutherAI/pythia-410m-seed4,step71000,ed4f988985f43d5d9894232189072c318cff8e9f,71000,development (2000 prompts)
+EleutherAI/pythia-410m-seed4,step143000,b122bdb9065e19909d34653da26e06e49fd4ded2,143000,development (2000 prompts)
+EleutherAI/pythia-410m-seed5,step0,aa65781ff954d0749446eac0ae1b81cc9eb010b0,0,development (2000 prompts); initialization survey
+EleutherAI/pythia-410m-seed5,step64,93f21629943623a9e14aa054b7fcb1b9fd9d1cd4,64,development (2000 prompts)
+EleutherAI/pythia-410m-seed5,step512,ff323f4b27108fdb154b627b2a850e24978f79c0,512,development (2000 prompts)
+EleutherAI/pythia-410m-seed5,step1000,a3f51a9f056272815aa184ce2d595e7ffbd9d19b,1000,development (2000 prompts)
+EleutherAI/pythia-410m-seed5,step5000,238b6a05d1528a3cf0c0827fedb53fe36c85e776,5000,development (2000 prompts)
+EleutherAI/pythia-410m-seed5,step10000,d3b2ade21900da6810118b58c3619ce4a255caf9,10000,development (2000 prompts)
+EleutherAI/pythia-410m-seed5,step36000,32cf42868320a533af2f1cb83328dc86ccf49741,36000,development (2000 prompts)
+EleutherAI/pythia-410m-seed5,step71000,0c9736b7bcb2b16bdab172c32fa512b86cc5b605,71000,development (2000 prompts)
+EleutherAI/pythia-410m-seed5,step143000,b9156c2847b0e50f298706af140656bbf0b7cf06,143000,development (2000 prompts)
+EleutherAI/pythia-410m-seed6,step0,62989bbf50acebe5e97617ee0a602273f51797c0,0,development (2000 prompts); initialization survey
+EleutherAI/pythia-410m-seed6,step64,c003b3cca2ff0d588eba49ad45ac10d3d1de8cea,64,development (2000 prompts)
+EleutherAI/pythia-410m-seed6,step512,89f8ad0c5ce9087a61202be1efbacc3b3de26a80,512,development (2000 prompts)
+EleutherAI/pythia-410m-seed6,step1000,71db958133b09c5a1b2f80e6c4ac7bb83754baab,1000,development (2000 prompts)
+EleutherAI/pythia-410m-seed6,step5000,893cdee54856b1df0f04974026b897dc0f2a655a,5000,development (2000 prompts)
+EleutherAI/pythia-410m-seed6,step10000,8789a4ff7c13379d718c00a1bff670a8bb116822,10000,development (2000 prompts)
+EleutherAI/pythia-410m-seed6,step36000,9efb5e499551ea4751ad32a5063e6c8b9be93c6c,36000,development (2000 prompts)
+EleutherAI/pythia-410m-seed6,step71000,afa6ba81ae347e0a326019481edaa3cb7fe44de5,71000,development (2000 prompts)
+EleutherAI/pythia-410m-seed6,step143000,36a33e1487d89429085aec228a9ccfe831271243,143000,development (2000 prompts)
+EleutherAI/pythia-410m-seed7,step0,5c912d4d4541d0842fbe2511325f9be0dfbf6ed3,0,development (2000 prompts); initialization survey
+EleutherAI/pythia-410m-seed7,step64,877119efd8b5076383b237a397256b7366c1d0ab,64,development (2000 prompts)
+EleutherAI/pythia-410m-seed7,step512,1f938f961df0e827dd93f885c0626bbac1599a18,512,development (2000 prompts)
+EleutherAI/pythia-410m-seed7,step1000,acf39bc62d24308c4e4ac3fdff09f9ab1db90870,1000,development (2000 prompts)
+EleutherAI/pythia-410m-seed7,step5000,9a25ca2a929d48d873598c971a62c2b2d28e4229,5000,development (2000 prompts)
+EleutherAI/pythia-410m-seed7,step10000,091998042a5e96de82fb10dfa58f066f949c4103,10000,development (2000 prompts)
+EleutherAI/pythia-410m-seed7,step36000,3b8e57fbef01ffca47f1a21ac2c438ca6c5fde93,36000,development (2000 prompts)
+EleutherAI/pythia-410m-seed7,step71000,6c8b9a41e0521069f4703f012a5d586694d3c1c8,71000,development (2000 prompts)
+EleutherAI/pythia-410m-seed7,step143000,4c83aca7bf06be6061797566759d4cf370307b7b,143000,development (2000 prompts)
+EleutherAI/pythia-410m-seed8,step0,6be88d243ca1e96a1f4929e0a40c9b42a1585684,0,development (2000 prompts); initialization survey
+EleutherAI/pythia-410m-seed8,step64,569bc3fd9c38174c843ff8ecb120249b8209cc59,64,development (2000 prompts)
+EleutherAI/pythia-410m-seed8,step512,f755db32d1da997050c9bd3957ef909cc5b48b93,512,development (2000 prompts)
+EleutherAI/pythia-410m-seed8,step1000,1c364736251e17e5d002e18d51c30e86e7a22419,1000,development (2000 prompts)
+EleutherAI/pythia-410m-seed8,step5000,a1716b082db2cc25b9093c9596aaa46f123d8ae9,5000,development (2000 prompts)
+EleutherAI/pythia-410m-seed8,step10000,a42f96e0a950f141befb967f0b568fae007e9a6c,10000,development (2000 prompts)
+EleutherAI/pythia-410m-seed8,step36000,7714b9857e3e01a479070376952a22fad406715f,36000,development (2000 prompts)
+EleutherAI/pythia-410m-seed8,step71000,ce7739e8018b8e051bb00fd0660c386379eb0af8,71000,development (2000 prompts)
+EleutherAI/pythia-410m-seed8,step143000,b3d0ef9e3205c5f235e44c7b8e8791ce04301452,143000,development (2000 prompts)
+EleutherAI/pythia-410m-seed9,step0,ed661aa4e0275b170f8176db8d4541acfc4c9080,0,development (2000 prompts); initialization survey
+EleutherAI/pythia-410m-seed9,step64,f0827b6350d35329c219747092a2db8e0c52b37f,64,development (2000 prompts)
+EleutherAI/pythia-410m-seed9,step512,7c78767ee545fc99109ba0edaccc4348edcc7cf8,512,development (2000 prompts)
+EleutherAI/pythia-410m-seed9,step1000,8e8621ae0019b0d6d226dd96c5a913cf931b744a,1000,development (2000 prompts)
+EleutherAI/pythia-410m-seed9,step5000,998aa6d5269d0602da23bbe04ada269dc8117953,5000,development (2000 prompts)
+EleutherAI/pythia-410m-seed9,step10000,3079e18b7f32d687c77a685a9734dc321c6e2284,10000,development (2000 prompts)
+EleutherAI/pythia-410m-seed9,step36000,d1af37f581838d07396b1308e5b22af4a49021a1,36000,development (2000 prompts)
+EleutherAI/pythia-410m-seed9,step71000,d3687da8c3bc08a22b6a9c49c6ddde3e7015f6da,71000,development (2000 prompts)
+EleutherAI/pythia-410m-seed9,step143000,6155dcb7e1a9080a5cb61d0ef1f8041e91b5cc7a,143000,development (2000 prompts)
+EleutherAI/pythia-6.9b,step143000,21bfa02e806e253fe453702c29c81d9f83617255,143000,final-checkpoint table
+EleutherAI/pythia-70m,step0,87c8ac0ba129db9b084502d341c6ca8dec0fa01f,0,development (2000 prompts); development and per-head analyses (1000 prompts); initialization survey
+EleutherAI/pythia-70m,step2,cf8b7696e5c19ed56c98186fd48b12a40a550f50,2,development (2000 prompts)
+EleutherAI/pythia-70m,step4,667d937e64f611069848ed310ddb5ce971a3b0a9,4,development (2000 prompts)
+EleutherAI/pythia-70m,step8,e17bfc00db39ee168247dd3ba7c54d51135002ae,8,development (2000 prompts)
+EleutherAI/pythia-70m,step16,5c0d74a21b396702bc039b2edc707b33e1f20878,16,development (2000 prompts)
+EleutherAI/pythia-70m,step32,c725522d164fe1d0719cb1a347713360a4ce9f4e,32,development (2000 prompts)
+EleutherAI/pythia-70m,step64,da06e97c1e155237b6296b223be599cbe95ad100,64,development (2000 prompts)
+EleutherAI/pythia-70m,step128,190bf8d97191a06f07ab8cd27f5fbbe8465318be,128,development (2000 prompts)
+EleutherAI/pythia-70m,step256,24103a01f40aa96f0b3b9b4b29156b006e47b978,256,development (2000 prompts)
+EleutherAI/pythia-70m,step512,8c6e2534e332a9122404629fdb4bac11bf68689c,512,development (2000 prompts)
+EleutherAI/pythia-70m,step1000,0fa739a8417c3c7d2a98ed3b283cacec67fd61df,1000,development (2000 prompts); development and per-head analyses (1000 prompts)
+EleutherAI/pythia-70m,step2000,978373d6e469beb1131434e60a4c3cad051620a2,2000,development (2000 prompts)
+EleutherAI/pythia-70m,step3000,58dcbb5909a770307c4e857ba0d74e2343cbf406,3000,development (2000 prompts)
+EleutherAI/pythia-70m,step4000,904ea85340922718b8b68c56f9ee1fef30bb313a,4000,development (2000 prompts)
+EleutherAI/pythia-70m,step5000,2f69798a4abf59cd96e3a9febde87d6be7fbe953,5000,development (2000 prompts); development and per-head analyses (1000 prompts)
+EleutherAI/pythia-70m,step7000,17fc672c7ce5fc3d014ef3777d680aab80a0893b,7000,development (2000 prompts); development and per-head analyses (1000 prompts)
+EleutherAI/pythia-70m,step8000,f912434e6d0ecb727c8dbe3721de8749a29f92c1,8000,development (2000 prompts)
+EleutherAI/pythia-70m,step10000,ba8ccb7bc7edb63c54939d6c26cb40486d1c3d3b,10000,development (2000 prompts); development and per-head analyses (1000 prompts)
+EleutherAI/pythia-70m,step20000,5118befcfead7519820d3e8260ca9e80af18be55,20000,development (2000 prompts)
+EleutherAI/pythia-70m,step36000,6539118837f2417b455c2e0583977f2bb88904ca,36000,development (2000 prompts)
+EleutherAI/pythia-70m,step50000,9e248145b8da9f43ba82dbb9c3e14a4047d8f3b4,50000,development (2000 prompts)
+EleutherAI/pythia-70m,step71000,fd371714036fc1c3678d764d7bd13bf43da22bdd,71000,development (2000 prompts)
+EleutherAI/pythia-70m,step100000,332bbc7a79c2a63c0b0684b31014a6fde7af076e,100000,development (2000 prompts); development and per-head analyses (1000 prompts)
+EleutherAI/pythia-70m,step120000,b17a8cb6f76b1236ca11e0ab713425ebdddadc84,120000,development (2000 prompts)
+EleutherAI/pythia-70m,step143000,de3e4e2d6cbb3b1a51f90fe153ea51fcd8c7c852,143000,development (2000 prompts); development and per-head analyses (1000 prompts); final-checkpoint table
+EleutherAI/pythia-70m-seed1,step0,f26c445e87e94f8a85eadedd8d145cece0e661a3,0,initialization survey
+EleutherAI/pythia-70m-seed2,step0,5443be7e2c05bf299aaa0d2207e2ad978b3b203d,0,initialization survey
+EleutherAI/pythia-70m-seed3,step0,6b22820192cba3e6590b1c91a68d7314f87fc975,0,initialization survey
+EleutherAI/pythia-70m-seed4,step0,07ca2ab8aa8e201209a2cb28b2a7f48d3641c36c,0,initialization survey
+EleutherAI/pythia-70m-seed5,step0,cf851ef1bcc4ac6f7a71330d3cec99633e5dd5f8,0,initialization survey
+EleutherAI/pythia-70m-seed6,step0,0db46417ac83279fd0867e674d66126cd74094ca,0,initialization survey
+EleutherAI/pythia-70m-seed7,step0,e1ad9006169e6434134d3c2e66e8616a7b14b5f6,0,initialization survey
+EleutherAI/pythia-70m-seed8,step0,7eea3ca0046979616e30d86a71c5f0f69f10ca46,0,initialization survey
+EleutherAI/pythia-70m-seed9,step0,1d597e698f1a950298b9c202eaf88e34ad84ae58,0,initialization survey
+allenai/OLMo-1B-0724-hf,step0-tokens0B,f4198b342c80f0ec85b2d7caedec977124a8ffb8,0,development (2000 prompts); development and per-head analyses (1000 prompts); initialization survey
+allenai/OLMo-1B-0724-hf,step1000-tokens2B,9eca23927eb41ba4cf4eccfd340401c4d636770a,1000,decoding; development (2000 prompts); development and per-head analyses (1000 prompts)
+allenai/OLMo-1B-0724-hf,step2000-tokens4B,14eaf76696c780c221b521956c4f7394511a2ac6,2000,development (2000 prompts); development and per-head analyses (1000 prompts)
+allenai/OLMo-1B-0724-hf,step3000-tokens6B,12b323a7537b5972280d4c67172f5981ce6da5dc,3000,development (2000 prompts)
+allenai/OLMo-1B-0724-hf,step4000-tokens8B,9bb9d017c0bf1ccd6a081f32a860dc3e8d904cfd,4000,development (2000 prompts)
+allenai/OLMo-1B-0724-hf,step5000-tokens10B,1a7394cee5b879cb892fa20d53d12e62e4cc20da,5000,development (2000 prompts); development and per-head analyses (1000 prompts); longer generations; newline removal
+allenai/OLMo-1B-0724-hf,step7000-tokens14B,e055198229c0d1e1b940c3e91113e415551dac28,7000,development (2000 prompts); development and per-head analyses (1000 prompts)
+allenai/OLMo-1B-0724-hf,step8000-tokens16B,56b68d628ab88b76c6fa9aa0875f4c24e510795f,8000,development (2000 prompts)
+allenai/OLMo-1B-0724-hf,step10000-tokens20B,6ce3271a05002509e45690d934dd4fb14220fc1f,10000,development (2000 prompts); development and per-head analyses (1000 prompts)
+allenai/OLMo-1B-0724-hf,step20000-tokens41B,8895b5deb693049e1ec3e804c5a68d03fb633d09,20000,development (2000 prompts); development and per-head analyses (1000 prompts)
+allenai/OLMo-1B-0724-hf,step36000-tokens75B,de85aa3cf175c16c7095ac581ebda6c00208826a,36000,development (2000 prompts); development and per-head analyses (1000 prompts); longer generations
+allenai/OLMo-1B-0724-hf,step50000-tokens104B,5f25eca020bc408e27d9c06ea482f9ad2a7ab260,50000,development (2000 prompts)
+allenai/OLMo-1B-0724-hf,step72000-tokens150B,9607c451ca6816b4c301b5efad32a4fc1dbd86ef,72000,development (2000 prompts); development and per-head analyses (1000 prompts)
+allenai/OLMo-1B-0724-hf,step100000-tokens209B,05fc23758108df313750468673f75e79a4890a0e,100000,development (2000 prompts); development and per-head analyses (1000 prompts)
+allenai/OLMo-1B-0724-hf,step120000-tokens251B,51a338b831494b9228be067235c650730e4412ae,120000,development (2000 prompts)
+allenai/OLMo-1B-0724-hf,step143000-tokens299B,ad28f4976ee2e2a8d55cf0e109e2bbd2c4fdd8c7,143000,development (2000 prompts); development and per-head analyses (1000 prompts)
+allenai/OLMo-1B-0724-hf,step144000-tokens301B,b89592e6135cad0f4577b2277dd8c37ce5bee140,144000,development and per-head analyses (1000 prompts)
+allenai/OLMo-1B-0724-hf,step300000-tokens628B,2169171f0090ba316d77dcbf62ea391207e99a34,300000,development (2000 prompts)
+allenai/OLMo-1B-0724-hf,step477000-tokens1000B,0c3576a7c6ef4ca825b8f1e60fe35c21223558f5,477000,development (2000 prompts)
+allenai/OLMo-1B-0724-hf,step954000-tokens2000B,fee32c35e310e1bc659181564529d157b8093ebf,954000,development (2000 prompts)
+allenai/OLMo-1B-0724-hf,step1454000-tokens3048B,5154fabb8c1cc6d0e40baec2afb525d4a8671920,1454000,development (2000 prompts); development and per-head analyses (1000 prompts); newline removal
+allenai/OLMo-1B-0724-hf,main,d7cbab742d80589e714b1a2d7f838dcd21cbe143,1454000,decoding; final-checkpoint table
+allenai/OLMo-2-0425-1B,stage1-step0-tokens0B,dd91cb507d2b36a0fd265d89a488be8c9b36f3a6,0,development (2000 prompts); development and per-head analyses (1000 prompts); initialization survey
+allenai/OLMo-2-0425-1B,stage1-step300-tokens1B,c21aa5b39f4c581df2fbb33b28f6051e5791ae06,300,development (2000 prompts); development and per-head analyses (1000 prompts)
+allenai/OLMo-2-0425-1B-early-training,stage1-step1000-tokens3B,aeef9be8719cbdd31e3f89258e722360642afd2d,1000,development (2000 prompts); development and per-head analyses (1000 prompts)
+allenai/OLMo-2-0425-1B-early-training,stage1-step2000-tokens5B,07a0254be1449bcc7f78d05602d835464abf43c6,2000,decoding; development (2000 prompts); development and per-head analyses (1000 prompts)
+allenai/OLMo-2-0425-1B-early-training,stage1-step3000-tokens7B,f920b121b27aabcea107aee84855afe1d8d28213,3000,development (2000 prompts)
+allenai/OLMo-2-0425-1B-early-training,stage1-step4000-tokens9B,81d51162f02d246ca78cfea99cd1d03c8aef365d,4000,development (2000 prompts)
+allenai/OLMo-2-0425-1B-early-training,stage1-step5000-tokens11B,c667e21af89dd476540c52a2e9912f75580c8271,5000,development (2000 prompts); development and per-head analyses (1000 prompts); longer generations; newline removal
+allenai/OLMo-2-0425-1B-early-training,stage1-step7000-tokens15B,3c4c23115240bef3e78cfd7ff92a48f492d9a813,7000,development (2000 prompts); development and per-head analyses (1000 prompts)
+allenai/OLMo-2-0425-1B-early-training,stage1-step8000-tokens17B,a694f286d89a0cb047e812938952624bfde4066b,8000,development (2000 prompts)
+allenai/OLMo-2-0425-1B,stage1-step10000-tokens21B,22f7d18a8b40f2c4356a6cb1bcd8af1e8fb5882c,10000,development (2000 prompts); development and per-head analyses (1000 prompts)
+allenai/OLMo-2-0425-1B,stage1-step20000-tokens42B,555c6099a0a17a20f07089377bcd45b2aa3a23a9,20000,development (2000 prompts); development and per-head analyses (1000 prompts)
+allenai/OLMo-2-0425-1B-early-training,stage1-step36000-tokens76B,ee51e33be3fbc16c42952725431ff4d3a1c71958,36000,development (2000 prompts); development and per-head analyses (1000 prompts); longer generations
+allenai/OLMo-2-0425-1B,stage1-step50000-tokens105B,5d0cce11a655ebed42a7a2b5a15348bd65ce5733,50000,development (2000 prompts)
+allenai/OLMo-2-0425-1B,stage1-step70000-tokens147B,4e43459de15e4790daa0a3c9f22279dbccea16a2,70000,development (2000 prompts); development and per-head analyses (1000 prompts)
+allenai/OLMo-2-0425-1B,stage1-step100000-tokens210B,eb19ccabc1938e9fc5afe2b6838899cd9047f83c,100000,development (2000 prompts); development and per-head analyses (1000 prompts)
+allenai/OLMo-2-0425-1B,stage1-step120000-tokens252B,d7274990369a0fb43aeb1b90a35f177919634b82,120000,development (2000 prompts)
+allenai/OLMo-2-0425-1B,stage1-step140000-tokens294B,905c75e135fe579d16fad3639bf22e7abb0a5d29,140000,development (2000 prompts); development and per-head analyses (1000 prompts)
+allenai/OLMo-2-0425-1B,stage1-step300000-tokens630B,63c07d63891e0d61bb65f34dedcff8517926d1fe,300000,development (2000 prompts)
+allenai/OLMo-2-0425-1B,stage1-step480000-tokens1007B,eda09f03465136b2b0a007da730ef720029c6f9c,480000,development (2000 prompts)
+allenai/OLMo-2-0425-1B,stage1-step950000-tokens1993B,3e09b708b744a47d1ea3dc139ff91e1d1b9edd72,950000,development (2000 prompts)
+allenai/OLMo-2-0425-1B,stage1-step1907359-tokens4001B,9d3e43659f00c17e6da23cf32333afd1fc39fa1a,1907359,decoding; development (2000 prompts); development and per-head analyses (1000 prompts); longer generations; newline removal
+allenai/OLMo-2-0425-1B,main,a1847dff35000b4271fa70afc5db10fd29fedbdf,,development (2000 prompts); development and per-head analyses (1000 prompts); final-checkpoint table; newline removal
+allenai/OLMo-2-1124-7B,main,7df9a82518afdecae4e8c026b27adccc8c1f0032,,final-checkpoint table
+allenai/Olmo-3-1025-7B,stage1-step0,f129a5d178fd784d802a521d6f388c6df6988fd6,0,development and per-head analyses (1000 prompts)
+allenai/Olmo-3-1025-7B,stage1-step1000,d82e70ec28daa79d25405cd128e127c52bb10516,1000,development and per-head analyses (1000 prompts)
+allenai/Olmo-3-1025-7B,stage1-step5000,825e84ed82eb78b1b395d0aa0164378f64544f92,5000,development and per-head analyses (1000 prompts)
+allenai/Olmo-3-1025-7B,stage1-step7000,d49f152cc52e0d5e112fdb132e0926e2b7b371b9,7000,development and per-head analyses (1000 prompts)
+allenai/Olmo-3-1025-7B,stage1-step10000,7717822de388435b332d8c4a7ab7d88412fff939,10000,development and per-head analyses (1000 prompts)
+allenai/Olmo-3-1025-7B,stage1-step100000,1d074dbc15d91544abe47d5508ac1670ef8c7129,100000,development and per-head analyses (1000 prompts)
+allenai/Olmo-3-1025-7B,stage1-step143000,b2c9ad2643478693bf05922aa02abe3814f63b2f,143000,development and per-head analyses (1000 prompts)
+allenai/Olmo-3-1025-7B,stage1-step1413814,373bad25002f1624757a73235c5ca844c6375c25,1413814,development and per-head analyses (1000 prompts)
+meta-llama/Llama-3.2-1B,main,4e20de362430cd3b72f300e6b0f18e50e7166e08,,final-checkpoint table
+swiss-ai/Apertus-8B-2509,main,3162c99675aa588097cecd4a24b9aa1f712af477,,final-checkpoint table
