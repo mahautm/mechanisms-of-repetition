@@ -7,6 +7,8 @@ prompts, icl = copying (the prompt is given twice).
 """
 from __future__ import annotations
 
+import json
+
 import numpy as np
 import pandas as pd
 
@@ -188,6 +190,32 @@ def single_heads():
           "Contrast C of the intact model, final checkpoints (nats)")
 
 
+def relative_threshold():
+    h("Heads with an effect, threshold relative to C", "Mean ablation, q < .05 and |mean change of C| of at least 3% or 5% of the intact "
+      "model's C in that condition and checkpoint, instead of 0.1 nats. Both / mainly copying / mainly Natural.")
+    w = read("head_effects").query("mode == 'mean'")
+    C, out = read("intact_contrast").set_index(["model", "step", "cond"]).C, []
+    for m in MODELS:
+        for s, x in w[w.model == m].groupby("step"):
+            row, t = {"Model": NAMES[m], "Step": step_label(s)}, bool(x.icl_tested.any())
+            for share in (.05, .03):
+                n, i = ((x[f"q_{c}"] < .05) & (x[f"mean_{c}"].abs() >= share * C.get((m, s, c), np.nan)) for c in ("natural", "icl"))
+                same = np.sign(x.mean_natural) == np.sign(x.mean_icl)
+                row[f"{share:.0%} of C"] = f"{(n & i & same).sum()} / {(i & ~n).sum()} / {(n & ~i).sum()}" if t else f"n.t. / n.t. / {n.sum()}"
+            out.append(row)
+    table(pd.DataFrame(out))
+
+
+def top_heads():
+    h("The ten strongest heads", "Largest absolute effects on C, final checkpoints, mean ablation (nats); a negative effect means that the "
+      "head supports repetition. Bootstrap intervals over prompts.")
+    d = read("top_heads")
+    f = lambda x: [f"L{r.layer}H{r.head}: {r.effect:+.2f} [{r.lo:.2f}, {r.hi:.2f}], q = {r.q:.0e}" for r in x.itertuples()]
+    for m, x in sorted(d.groupby("model"), key=lambda g: MODELS.index(g[0])):
+        n, c = x[x.cond == "natural"], x[x.cond == "icl"]
+        table(pd.DataFrame({"Natural": f(n), "Copying": f(c)}), f"{NAMES[m]} (Natural: {n.n.iloc[0]} prompts, copying: {c.n.iloc[0]})")
+
+
 SIZES = (1, 2, 4, 8, 16, 32, 43, 64, 128)
 
 
@@ -236,6 +264,70 @@ def reliance():
                      "Change of the effect on C (nats)": f"{c[0]:.2f} [{c[1]:.2f}, {c[2]:.2f}]"})
     table(pd.DataFrame(out))
     table(pd.DataFrame(ends), "From step 1K to the final checkpoint")
+
+
+FAMILY = {"copying": "copying", "natural": "Natural", "suppress": "suppressing"}
+
+
+def _against_random(d, col):
+    """Per set size of one family: rates or losses (intact, top, random, range over the random draws) and paired differences."""
+    w = d.pivot_table(index="prompt_id", columns=["set", "rep"], values=col, aggfunc="first").astype(float)
+    for k in sorted(set(d.k_set) - {0}):
+        r = w[f"random_lm{k}"]
+        a, t, m = w["none"][0], w[f"top{k}"][0], r.mean(axis=1)
+        yield k, dict(intact=a.mean(), top=t.mean(), random=m.mean(), lo=r.mean().min(), hi=r.mean().max(),
+                      over_intact=boot(t - a), over_random=boot(t - m), n=len(w))
+
+
+def small_sets():
+    h("Small sets of heads: is it the same loop?", "Final checkpoints, mean ablation, 500 prompts not used for the ranking. Random: 10 sets with "
+      "the same number of heads per layer (range over sets). Same loop: the intact model's loop (for copying: the prompt), from any "
+      "starting point, with at most 10% of the tokens different.")
+    d = read("small_sets")
+    d = d.assign(same=d.outcome.isin(["same", "near"]), other=d.outcome == "new", exact=d.outcome == "same")
+    loss = read("small_sets_loss").rename(columns={"doc": "prompt_id"})
+    fams = [(m, f) for m in MODELS[:2] for f in FAMILY]
+    part = {k: x for k, x in d.groupby(["model", "family"])}
+    title = {"matched": "Natural prompts, two copies of the loop already in the context", "copying": "Copied prompts (two copies are in the prompt)",
+             "natural": "Natural prompts, free generation"}
+    for test, name in title.items():
+        out = []
+        for m, f in fams:
+            x = part[m, f]
+            b = x[(x.set == "none") & (x.test == ("copying" if test == "copying" else "natural"))]
+            keep = set(b[b.exact if test == "copying" else b.loops].prompt_id)
+            x = x[(x.test == test) & x.prompt_id.isin(keep)]
+            other = x.groupby("set").other.mean()
+            for k, r in _against_random(x, "same"):
+                out.append({"Model": NAMES[m], "Heads removed": f"top {k} {FAMILY[f]}", "n": r["n"], "Same loop, intact": pct(r["intact"]),
+                            "Removed": pct(r["top"]), "Random": f"{pct(r['random'])} ({pct(r['lo'])}–{pct(r['hi'])})",
+                            "Removed - random": iv(*r["over_random"]), "Other loop, removed": pct(other[f"top{k}"]),
+                            "No loop, removed": pct(abs(1 - r["top"] - other[f"top{k}"]))})
+        table(pd.DataFrame(out), name)
+    h("Small sets of heads: rates and loss", "Same sets, all 500 prompts. Each cell: heads removed / random sets. Loss: nats per token on 200 "
+      "MiniPile test documents (first 512 tokens).")
+    rates, change = [], []
+    for m, f in fams:
+        x, l = part[m, f], loss[(loss.model == m) & (loss.family == f)]
+        n, c = x[x.test == "natural"], x[x.test == "copying"]
+        R = [dict(_against_random(*a)) for a in ((n, "loops"), (c, "exact"), (c, "loops"), (l, "loss"))]
+        if f == "copying":
+            rates.append({"Model": NAMES[m], "Heads removed": "none", **{t: pct(r[2]["intact"]) for t, r in zip(("Natural-64 loops", "Copied", "Copying prompt, any loop"), R)},
+                          "Loss": f"{R[3][2]['intact']:.3f}"})
+        for k in R[0]:
+            p = lambda r: f"{pct(r[k]['top'])} / {pct(r[k]['random'])}"
+            rates.append({"Model": NAMES[m], "Heads removed": f"top {k} {FAMILY[f]}", "Natural-64 loops": p(R[0]), "Copied": p(R[1]),
+                          "Copying prompt, any loop": p(R[2]), "Loss": f"{R[3][k]['top']:.3f} / {R[3][k]['random']:.3f}"})
+            if f == "suppress":
+                q = R[3][k]["over_random"]
+                change.append({"Model": NAMES[m], "Suppressing heads removed": f"top {k}" + (" (all)" if k == max(R[0]) else ""),
+                               "Natural looping, over intact": iv(*R[0][k]["over_intact"]), "over random": iv(*R[0][k]["over_random"]),
+                               "Copied, over intact": iv(*R[1][k]["over_intact"]), "Loss, over random": f"{q[0]:+.3f} [{q[1]:.3f}, {q[2]:.3f}]"})
+    table(pd.DataFrame(rates))
+    table(pd.DataFrame(change), "Removing the suppressing heads: paired differences (points; loss in nats)")
+    t = loss[(loss.rep == 0) & loss.set.str.startswith("top")].drop_duplicates(["model", "family", "set"])
+    name = lambda s: ", ".join(f"L{a}H{b}" for a, b in json.loads(s))
+    table(pd.DataFrame([{"Model": NAMES[r.model], "Set": f"top {r.k_set} {FAMILY[r.family]}", "Heads": name(r.heads)} for r in t.itertuples()]), "Heads in each set")
 
 
 def head_types():
@@ -361,7 +453,7 @@ def copy_length():
                          "Wrong at the first token": 100 * (x.copied == 0).mean()} for (m, s), x in g.groupby(["model", "set"])]), "Without the strongest copying heads (mean ablation)")
 
 
-SECTIONS = [development, final_models, decoding, length, newlines, initialisation, single_heads, head_sets, reliance, head_types, attribution,
+SECTIONS = [development, final_models, decoding, length, newlines, initialisation, single_heads, relative_threshold, top_heads, head_sets, small_sets, reliance, head_types, attribution,
             attention_classes, entropy, sampling, single_token, copy_length]
 
 

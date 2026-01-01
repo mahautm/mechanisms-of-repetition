@@ -22,7 +22,8 @@ This reads the tables in `data/tables/` (3 MB) and writes:
 | Every table and reported number | `results.md` | `repetition/report.py` |
 
 `results.md` has one section per experiment: development, final models, decoding, generation length, newlines, random
-initialisations, single heads, head sets, dependence on copying heads over training, head types, direct logit attribution,
+initialisations, single heads (absolute and relative thresholds, ten strongest), head sets, small head sets (same loop, suppressing
+heads, loss), dependence on copying heads over training, head types, direct logit attribution,
 attention, entropy, sampling, single-token replacement, and number of tokens copied.
 
 ## Check the pipeline on a small model
@@ -50,6 +51,7 @@ Llama-3.2 needs access rights on Hugging Face. We used PyTorch 2.6.0 and Transfo
 | `prompts` | | `core/prompts.py` |
 | `generate`, `collect` | `development`, `main`, `table1`, `decoding`, `long1000`, `newline`, `init_survey`, `init_seeds` | `run_sweep.py`, `collect.py`, `table1.py`, `newline.py` |
 | `heads`, `head_sets` | `heads` | `ablate.py`, `head_effects.py` |
+| `small_sets` | | `small_sets.py` |
 | `attribution` | `attribution` | `attribution/` |
 | `attention` | `attention` | `attention.py` |
 | `entropy` | | `entropy.py` |
@@ -78,6 +80,13 @@ identical consecutive copies of a cycle of up to 500 tokens.
 the head minus C with it, so a head that supports repetition has a negative ΔC. A head has an effect if the absolute
 value of the mean ΔC is at least 0.1 and q < 0.05 (Wilcoxon test, Benjamini-Hochberg). Natural uses the prompts that loop,
 Copying the prompts that the model copies; Copying is not tested below 50 such prompts.
+
+**Same loop** (`small_sets.py`). After removing heads, a generation keeps its loop if it ends in the intact model's cycle, from any
+starting point, with at most 10% of the tokens different. Suppressing heads have a mean ΔC of at least +0.1 and q < 0.05 on
+Natural repetition, on the half of the prompts used for ranking.
+
+**Loss.** Mean next-token cross-entropy on the first 512 tokens of 200 documents of the MiniPile test split; the prompts come
+from the training split. These documents may be part of the models' training data, so compare losses only within a model.
 
 **Attribution against ablation** (`report.py`). Direct logit attribution is positive for a head that writes towards the
 repeated token. It is compared with −ΔC ("support"), so the two have the same sign when they agree.

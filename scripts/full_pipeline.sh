@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Reproduces the raw results. Needs a GPU for the steps marked GPU; every step can be repeated, finished work is skipped.
 #
-#   bash scripts/full_pipeline.sh STEP [STEP ...]        STEP: prompts generate collect heads head_sets
+#   bash scripts/full_pipeline.sh STEP [STEP ...]        STEP: prompts generate collect heads head_sets small_sets
 #                                                              attribution attention entropy sampling single_token
 #                                                              tables, or all
 #   SHARD=i/K bash scripts/full_pipeline.sh generate     run part i of K (one job per GPU); then once: collect
@@ -30,6 +30,12 @@ generate()     { for e in $RUNS; do run run_sweep $e; done; }                   
 collect()      { for e in $RUNS; do python -m repetition.collect $e; done; python -m repetition.table1; python -m repetition.newline; }
 heads()        { run run_analysis heads ablate; }                                       # GPU, the longest step
 head_sets()    { run run_analysis heads ablate_sets; }                                  # GPU, after heads
+small_sets()   {                                                                        # GPU, after head_sets
+  for f in copying natural suppress; do
+    python -m repetition.small_sets pythia-1.4b step143000 $f
+    python -m repetition.small_sets olmo2-0425-1b stage1-step1907359-tokens4001B $f
+  done
+}
 attribution()  { run run_analysis attribution; }                                        # GPU
 attention()    { run run_analysis attention; }                                          # GPU
 entropy()      {                                                                        # GPU
@@ -55,5 +61,5 @@ single_token() {                                                                
 tables()       { python -m repetition.head_effects; python -m repetition.tables; python -m repetition.paper; }
 
 [ $# -gt 0 ] || { sed -n '2,9p' "$0"; exit 1; }
-[ "$1" = all ] && set -- prompts generate collect heads head_sets attribution attention entropy sampling single_token tables
+[ "$1" = all ] && set -- prompts generate collect heads head_sets small_sets attribution attention entropy sampling single_token tables
 for step in "$@"; do echo "== $step"; $step; done

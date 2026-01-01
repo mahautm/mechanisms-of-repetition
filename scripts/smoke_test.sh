@@ -13,4 +13,5 @@ for part in ablate ablate_sets; do
   python -m repetition.run_analysis plan smoke_heads --only $part > "$REPETITION_DATA/tasks/$part.jsonl"
   python -m repetition.run_analysis run --tasks "$REPETITION_DATA/tasks/$part.jsonl"
 done
+python -m repetition.small_sets pythia-70m step143000 copying --exp smoke_heads --block sets --prompts 10 --draws 1 --docs 4 --new-tokens 64
 echo "smoke test finished: $REPETITION_DATA"

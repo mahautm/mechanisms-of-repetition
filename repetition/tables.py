@@ -210,6 +210,34 @@ def head_sets():
     save(pd.concat(tf), "head_sets_contrast")
 
 
+def top_heads(n: int = 10):
+    """The heads with the largest absolute effect per condition, final checkpoints, with bootstrap intervals over prompts."""
+    w, out = pd.read_parquet(T / "head_effects.parquet").query("mode == 'mean'"), []
+    for m, rev in FINAL_REV.items():
+        x = w[(w.model == m) & (w.revision == rev)]
+        top = {c: x.loc[x[f"mean_{c}"].abs().nlargest(n).index] for c in ("natural", "icl")}
+        layers = sorted({int(l) for t in top.values() for l in t.layer})
+        a = sorted((R / "ablation" / SETS / m / rev / "float32-mean").glob("*/ablate.parquet"))
+        a = readouts(a, ["prompt_id", "cond", "condition", "k", "layer", "head", "delta"], (ds.field("level") == "readout") &
+                     (ds.field("n_ablated") == 1) & ds.field("layer").isin(layers))
+        for c, y in fig2_split(a, m, rev).items():
+            for r in top[c].itertuples():
+                v = y[(y.layer == r.layer) & (y["head"] == r.head)].groupby("prompt_id").delta.mean()
+                lo, hi = ci(v, 10000)
+                out.append(dict(model=m, cond=c, layer=r.layer, head=r.head, effect=v.mean(), lo=lo, hi=hi, q=getattr(r, f"q_{c}"),
+                                n=len(v), category=r.category))
+    save(pd.DataFrame(out), "top_heads")
+
+
+def small_sets():
+    """Small sets of heads removed: outcome per prompt, and loss per document."""
+    f = T / "small_sets"
+    c = ["model", "family", "test", "set", "rep", "k_set", "prompt_id", "loops", "outcome"]
+    save(pd.concat([pd.read_parquet(x, columns=c) for x in sorted(f.glob("*.gen.parquet"))]), "small_sets")
+    d = pd.concat([pd.read_parquet(x) for x in sorted(f.glob("*.loss.parquet"))])
+    save(d.assign(loss=d.nll_sum / d.n_tok)[["model", "family", "set", "rep", "k_set", "heads", "doc", "loss"]], "small_sets_loss")
+
+
 def attention():
     """Head-type scores, and the attention of generated tokens by token class (mean over all heads)."""
     f = R / "attention" / "attention"
@@ -260,7 +288,7 @@ def single_token():
 
 
 ALL = dict(rates=rates, rows=rows, newline=newline, copy_lengths=copy_lengths, heads=heads, contrast=contrast,
-           attribution=attribution, head_sets=head_sets, attention=attention, entropy=entropy, sampling=sampling,
+           attribution=attribution, head_sets=head_sets, top_heads=top_heads, small_sets=small_sets, attention=attention, entropy=entropy, sampling=sampling,
            single_token=single_token)
 
 if __name__ == "__main__":

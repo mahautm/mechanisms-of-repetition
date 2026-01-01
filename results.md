@@ -279,6 +279,71 @@ One head removed at a time. An effect: q < .05 and |mean change of C| >= 0.1 nat
 | Pythia-1.4B | 3.59 [3.43, 3.76] (n = 685) | 2.96 [2.81, 3.12] (n = 260) |
 | Pythia-70M | 3.15 [3.03, 3.27] (n = 933) | 3.60 [3.48, 3.71] (n = 654) |
 
+## Heads with an effect, threshold relative to C
+
+Mean ablation, q < .05 and |mean change of C| of at least 3% or 5% of the intact model's C in that condition and checkpoint, instead of 0.1 nats. Both / mainly copying / mainly Natural.
+
+| Model | Step | 5% of C | 3% of C |
+|---|---|---|---|
+| Pythia-1.4B | 0 | n.t. / n.t. / 4 | n.t. / n.t. / 13 |
+| Pythia-1.4B | 1K | 5 / 7 / 0 | 6 / 12 / 0 |
+| Pythia-1.4B | 2K | 11 / 11 / 0 | 13 / 13 / 1 |
+| Pythia-1.4B | 5K | 10 / 8 / 4 | 18 / 19 / 4 |
+| Pythia-1.4B | 10K | 8 / 15 / 3 | 14 / 23 / 7 |
+| Pythia-1.4B | 36K | 12 / 16 / 1 | 18 / 32 / 4 |
+| Pythia-1.4B | 143K | 13 / 24 / 1 | 23 / 44 / 4 |
+| OLMo-2-1B | 0 | n.t. / n.t. / 0 | n.t. / n.t. / 0 |
+| OLMo-2-1B | 1K | n.t. / n.t. / 2 | n.t. / n.t. / 8 |
+| OLMo-2-1B | 5K | 6 / 6 / 1 | 12 / 11 / 1 |
+| OLMo-2-1B | 36K | 10 / 12 / 0 | 14 / 24 / 5 |
+| OLMo-2-1B | 1.91M | 15 / 18 / 3 | 27 / 38 / 3 |
+| OLMo-1B-0724 | 0 | n.t. / n.t. / 0 | n.t. / n.t. / 0 |
+| OLMo-1B-0724 | 1K | n.t. / n.t. / 5 | n.t. / n.t. / 10 |
+| OLMo-1B-0724 | 5K | 9 / 7 / 0 | 12 / 21 / 0 |
+| OLMo-1B-0724 | 36K | 5 / 11 / 6 | 10 / 34 / 4 |
+| OLMo-1B-0724 | 1.45M | 9 / 27 / 2 | 20 / 43 / 2 |
+| Pythia-70M | 0 | n.t. / n.t. / 3 | n.t. / n.t. / 7 |
+| Pythia-70M | 1K | n.t. / n.t. / 7 | n.t. / n.t. / 9 |
+| Pythia-70M | 5K | 9 / 3 / 1 | 12 / 6 / 2 |
+| Pythia-70M | 10K | 11 / 11 / 2 | 17 / 10 / 2 |
+| Pythia-70M | 100K | 10 / 6 / 3 | 17 / 8 / 5 |
+| Pythia-70M | 143K | 10 / 6 / 4 | 16 / 5 / 7 |
+
+## The ten strongest heads
+
+Largest absolute effects on C, final checkpoints, mean ablation (nats); a negative effect means that the head supports repetition. Bootstrap intervals over prompts.
+
+
+**Pythia-1.4B (Natural: 685 prompts, copying: 260)**
+
+| Natural | Copying |
+|---|---|
+| L12H12: -0.79 [-0.86, -0.72], q = 6e-103 | L8H4: -1.41 [-1.52, -1.31], q = 5e-41 |
+| L8H4: -0.63 [-0.68, -0.57], q = 4e-92 | L8H6: +0.97 [0.88, 1.06], q = 5e-41 |
+| L5H11: -0.55 [-0.62, -0.48], q = 4e-53 | L12H12: -0.89 [-0.95, -0.82], q = 1e-41 |
+| L4H15: -0.54 [-0.62, -0.47], q = 7e-43 | L5H11: -0.80 [-0.94, -0.66], q = 6e-22 |
+| L10H9: -0.46 [-0.49, -0.42], q = 1e-97 | L11H2: +0.68 [0.62, 0.74], q = 2e-39 |
+| L5H4: -0.45 [-0.51, -0.40], q = 2e-55 | L4H15: -0.61 [-0.77, -0.44], q = 3e-12 |
+| L2H5: -0.41 [-0.47, -0.36], q = 1e-43 | L1H11: -0.58 [-0.74, -0.43], q = 8e-12 |
+| L1H11: -0.40 [-0.47, -0.32], q = 4e-29 | L10H9: -0.54 [-0.62, -0.47], q = 5e-31 |
+| L10H3: -0.36 [-0.39, -0.33], q = 4e-87 | L5H4: -0.54 [-0.66, -0.42], q = 8e-16 |
+| L10H5: +0.25 [0.23, 0.28], q = 2e-66 | L10H0: -0.41 [-0.47, -0.36], q = 1e-31 |
+
+**OLMo-2-1B (Natural: 744 prompts, copying: 285)**
+
+| Natural | Copying |
+|---|---|
+| L9H3: -0.44 [-0.49, -0.38], q = 5e-56 | L9H3: -1.57 [-1.70, -1.43], q = 3e-44 |
+| L6H8: -0.42 [-0.50, -0.36], q = 7e-41 | L6H8: -0.98 [-1.11, -0.85], q = 2e-33 |
+| L10H7: -0.38 [-0.41, -0.34], q = 7e-81 | L10H7: -0.97 [-1.08, -0.86], q = 3e-37 |
+| L2H2: -0.34 [-0.40, -0.27], q = 5e-25 | L6H6: -0.92 [-1.02, -0.82], q = 7e-37 |
+| L0H10: +0.32 [0.26, 0.37], q = 3e-39 | L12H7: -0.76 [-0.82, -0.69], q = 3e-44 |
+| L6H6: -0.31 [-0.36, -0.25], q = 2e-31 | L2H2: -0.63 [-0.75, -0.51], q = 9e-18 |
+| L11H11: -0.29 [-0.33, -0.26], q = 3e-62 | L12H9: -0.60 [-0.65, -0.54], q = 8e-42 |
+| L10H12: -0.29 [-0.32, -0.26], q = 2e-71 | L15H13: -0.53 [-0.63, -0.44], q = 5e-21 |
+| L10H4: -0.28 [-0.31, -0.25], q = 2e-88 | L0H10: +0.51 [0.39, 0.64], q = 1e-13 |
+| L12H9: -0.25 [-0.28, -0.23], q = 7e-70 | L8H1: -0.46 [-0.51, -0.42], q = 9e-41 |
+
 ## Removing sets of heads
 
 Heads ranked by their effect on one half of the prompts and removed together; rates on 500 prompts of the other half. Each cell: rate, then the rate with random sets of the same size (any layer / same layers).
@@ -382,6 +447,135 @@ Heads ranked by their effect on one half of the prompts and removed together; ra
 | Natural-64 | 69.0 | 77.6 (91.9 / 98.5), p = 0.004 | 73.0 (97.8 / 96.9), p = 0.2 |
 | Copying | 24.8 | 0.0 (14.8 / 88.5), p = 9e-38 | 0.0 (0.6 / 34.9), p = 9e-38 |
 | Loss on held-out text | 2.08 | 3.06 | 3.68 |
+
+## Small sets of heads: is it the same loop?
+
+Final checkpoints, mean ablation, 500 prompts not used for the ranking. Random: 10 sets with the same number of heads per layer (range over sets). Same loop: the intact model's loop (for copying: the prompt), from any starting point, with at most 10% of the tokens different.
+
+
+**Natural prompts, two copies of the loop already in the context**
+
+| Model | Heads removed | n | Same loop, intact | Removed | Random | Removed - random | Other loop, removed | No loop, removed |
+|---|---|---|---|---|---|---|---|---|
+| Pythia-1.4B | top 2 copying | 345 | 95.9 | 62.9 | 91.7 (88.7–93.9) | -28.8 [-33.7, -23.9] | 32.8 | 4.3 |
+| Pythia-1.4B | top 4 copying | 345 | 95.9 | 43.8 | 86.2 (76.8–92.2) | -42.4 [-47.4, -37.5] | 46.4 | 9.9 |
+| Pythia-1.4B | top 8 copying | 345 | 95.9 | 31.3 | 85.8 (76.2–90.4) | -54.5 [-59.5, -49.6] | 55.4 | 13.3 |
+| Pythia-1.4B | top 2 Natural | 345 | 95.9 | 74.8 | 92.5 (91.0–93.9) | -17.7 [-21.8, -13.5] | 22.3 | 2.9 |
+| Pythia-1.4B | top 4 Natural | 345 | 95.9 | 40.3 | 90.1 (80.6–93.9) | -49.8 [-54.9, -44.7] | 47.8 | 11.9 |
+| Pythia-1.4B | top 8 Natural | 345 | 95.9 | 18.3 | 86.3 (80.9–89.9) | -68.0 [-72.4, -63.5] | 66.7 | 15.1 |
+| Pythia-1.4B | top 4 suppressing | 345 | 95.9 | 89.9 | 84.3 (65.2–93.0) | 5.5 [2.6, 8.3] | 9.0 | 1.2 |
+| Pythia-1.4B | top 8 suppressing | 345 | 95.9 | 44.9 | 79.1 (48.4–91.0) | -34.2 [-40.2, -28.1] | 54.2 | 0.9 |
+| Pythia-1.4B | top 12 suppressing | 345 | 95.9 | 42.0 | 79.0 (71.6–86.4) | -37.0 [-43.3, -31.0] | 56.8 | 1.2 |
+| OLMo-2-1B | top 2 copying | 371 | 97.3 | 62.5 | 91.3 (84.9–95.7) | -28.8 [-33.6, -24.1] | 34.8 | 2.7 |
+| OLMo-2-1B | top 4 copying | 371 | 97.3 | 37.5 | 86.6 (78.2–96.2) | -49.1 [-54.0, -44.3] | 58.2 | 4.3 |
+| OLMo-2-1B | top 8 copying | 371 | 97.3 | 12.4 | 86.1 (71.7–91.4) | -73.7 [-77.3, -70.1] | 77.6 | 10.0 |
+| OLMo-2-1B | top 2 Natural | 371 | 97.3 | 45.8 | 94.4 (87.6–97.0) | -48.6 [-53.6, -43.6] | 50.9 | 3.2 |
+| OLMo-2-1B | top 4 Natural | 371 | 97.3 | 19.7 | 89.7 (75.5–97.0) | -70.1 [-74.2, -65.7] | 71.2 | 9.2 |
+| OLMo-2-1B | top 8 Natural | 371 | 97.3 | 5.9 | 88.3 (79.5–94.6) | -82.4 [-85.1, -79.4] | 80.6 | 13.5 |
+| OLMo-2-1B | top 4 suppressing | 371 | 97.3 | 88.9 | 89.2 (74.9–95.4) | -0.2 [-3.5, 2.8] | 10.8 | 0.3 |
+| OLMo-2-1B | top 8 suppressing | 371 | 97.3 | 85.2 | 81.2 (55.8–90.0) | 4.0 [0.5, 7.4] | 14.3 | 0.5 |
+
+**Copied prompts (two copies are in the prompt)**
+
+| Model | Heads removed | n | Same loop, intact | Removed | Random | Removed - random | Other loop, removed | No loop, removed |
+|---|---|---|---|---|---|---|---|---|
+| Pythia-1.4B | top 2 copying | 124 | 100.0 | 20.2 | 90.5 (71.8–97.6) | -70.3 [-76.9, -63.4] | 62.1 | 17.7 |
+| Pythia-1.4B | top 4 copying | 124 | 100.0 | 3.2 | 80.4 (51.6–100.0) | -77.2 [-81.4, -72.8] | 77.4 | 19.4 |
+| Pythia-1.4B | top 8 copying | 124 | 100.0 | 0.0 | 92.7 (83.9–100.0) | -92.7 [-94.9, -90.4] | 76.6 | 23.4 |
+| Pythia-1.4B | top 2 Natural | 124 | 100.0 | 30.6 | 94.0 (91.1–99.2) | -63.4 [-71.2, -55.5] | 59.7 | 9.7 |
+| Pythia-1.4B | top 4 Natural | 124 | 100.0 | 2.4 | 90.8 (82.3–97.6) | -88.4 [-91.7, -84.5] | 79.8 | 17.7 |
+| Pythia-1.4B | top 8 Natural | 124 | 100.0 | 0.0 | 86.0 (66.1–96.8) | -86.0 [-88.8, -83.1] | 82.3 | 17.7 |
+| Pythia-1.4B | top 4 suppressing | 124 | 100.0 | 100.0 | 70.7 (24.2–92.7) | 29.3 [25.3, 33.2] | 0.0 | 0.0 |
+| Pythia-1.4B | top 8 suppressing | 124 | 100.0 | 41.9 | 65.0 (5.6–93.5) | -23.1 [-32.3, -13.9] | 58.1 | 0.0 |
+| Pythia-1.4B | top 12 suppressing | 124 | 100.0 | 50.8 | 69.4 (41.1–88.7) | -18.6 [-27.5, -9.4] | 49.2 | 0.0 |
+| OLMo-2-1B | top 2 copying | 139 | 100.0 | 18.0 | 85.7 (66.9–95.7) | -67.7 [-74.1, -60.9] | 65.5 | 16.5 |
+| OLMo-2-1B | top 4 copying | 139 | 100.0 | 0.7 | 78.4 (50.4–97.8) | -77.7 [-81.3, -74.0] | 81.3 | 18.0 |
+| OLMo-2-1B | top 8 copying | 139 | 100.0 | 0.0 | 77.6 (61.2–87.1) | -77.6 [-81.3, -73.8] | 79.9 | 20.1 |
+| OLMo-2-1B | top 2 Natural | 139 | 100.0 | 6.5 | 92.6 (79.1–100.0) | -86.1 [-90.3, -81.6] | 82.0 | 11.5 |
+| OLMo-2-1B | top 4 Natural | 139 | 100.0 | 0.0 | 87.1 (67.6–99.3) | -87.1 [-89.9, -84.0] | 80.6 | 19.4 |
+| OLMo-2-1B | top 8 Natural | 139 | 100.0 | 0.0 | 79.2 (63.3–96.4) | -79.2 [-82.4, -75.9] | 84.9 | 15.1 |
+| OLMo-2-1B | top 4 suppressing | 139 | 100.0 | 92.1 | 75.3 (60.4–85.6) | 16.8 [11.2, 22.4] | 7.9 | 0.0 |
+| OLMo-2-1B | top 8 suppressing | 139 | 100.0 | 92.1 | 58.8 (25.9–80.6) | 33.2 [27.2, 38.9] | 7.9 | 0.0 |
+
+**Natural prompts, free generation**
+
+| Model | Heads removed | n | Same loop, intact | Removed | Random | Removed - random | Other loop, removed | No loop, removed |
+|---|---|---|---|---|---|---|---|---|
+| Pythia-1.4B | top 2 copying | 345 | 100.0 | 7.2 | 16.1 (9.6–22.6) | -8.9 [-11.9, -5.9] | 74.8 | 18.0 |
+| Pythia-1.4B | top 4 copying | 345 | 100.0 | 4.9 | 9.6 (5.8–13.9) | -4.7 [-7.1, -2.1] | 69.0 | 26.1 |
+| Pythia-1.4B | top 8 copying | 345 | 100.0 | 2.0 | 4.8 (3.2–6.1) | -2.8 [-4.6, -1.0] | 71.0 | 27.0 |
+| Pythia-1.4B | top 2 Natural | 345 | 100.0 | 5.2 | 16.2 (10.7–24.9) | -11.0 [-13.9, -7.9] | 78.0 | 16.8 |
+| Pythia-1.4B | top 4 Natural | 345 | 100.0 | 1.7 | 10.6 (4.1–19.1) | -8.9 [-11.1, -6.7] | 72.5 | 25.8 |
+| Pythia-1.4B | top 8 Natural | 345 | 100.0 | 1.2 | 7.0 (4.9–9.0) | -5.8 [-7.7, -3.9] | 67.8 | 31.0 |
+| Pythia-1.4B | top 4 suppressing | 345 | 100.0 | 8.7 | 9.4 (3.2–15.4) | -0.8 [-3.0, 1.6] | 84.9 | 6.4 |
+| Pythia-1.4B | top 8 suppressing | 345 | 100.0 | 2.0 | 4.6 (2.9–7.5) | -2.6 [-3.8, -1.3] | 93.3 | 4.6 |
+| Pythia-1.4B | top 12 suppressing | 345 | 100.0 | 1.2 | 3.0 (1.4–4.3) | -1.9 [-2.8, -1.1] | 95.7 | 3.2 |
+| OLMo-2-1B | top 2 copying | 371 | 100.0 | 5.4 | 14.7 (8.1–21.3) | -9.3 [-11.9, -6.6] | 75.2 | 19.4 |
+| OLMo-2-1B | top 4 copying | 371 | 100.0 | 2.4 | 8.6 (1.6–15.1) | -6.2 [-8.1, -4.4] | 79.2 | 18.3 |
+| OLMo-2-1B | top 8 copying | 371 | 100.0 | 0.3 | 4.9 (1.6–6.5) | -4.6 [-6.1, -3.3] | 78.2 | 21.6 |
+| OLMo-2-1B | top 2 Natural | 371 | 100.0 | 4.3 | 14.8 (2.2–20.2) | -10.5 [-13.0, -8.0] | 76.0 | 19.7 |
+| OLMo-2-1B | top 4 Natural | 371 | 100.0 | 2.7 | 9.9 (2.2–15.4) | -7.2 [-9.3, -5.2] | 71.2 | 26.1 |
+| OLMo-2-1B | top 8 Natural | 371 | 100.0 | 0.0 | 5.1 (1.9–7.5) | -5.1 [-6.6, -3.8] | 75.7 | 24.3 |
+| OLMo-2-1B | top 4 suppressing | 371 | 100.0 | 2.4 | 7.5 (4.9–12.9) | -5.0 [-6.7, -3.4] | 94.1 | 3.5 |
+| OLMo-2-1B | top 8 suppressing | 371 | 100.0 | 1.3 | 4.4 (2.7–5.9) | -3.0 [-4.3, -1.8] | 95.1 | 3.5 |
+
+## Small sets of heads: rates and loss
+
+Same sets, all 500 prompts. Each cell: heads removed / random sets. Loss: nats per token on 200 MiniPile test documents (first 512 tokens).
+
+| Model | Heads removed | Natural-64 loops | Copied | Copying prompt, any loop | Loss |
+|---|---|---|---|---|---|
+| Pythia-1.4B | none | 69.0 | 24.8 | 81.4 | 2.080 |
+| Pythia-1.4B | top 2 copying | 66.0 / 71.8 | 4.0 / 25.7 | 74.8 / 85.4 | 2.097 / 2.091 |
+| Pythia-1.4B | top 4 copying | 61.0 / 70.6 | 0.8 / 26.2 | 72.4 / 85.0 | 2.112 / 2.096 |
+| Pythia-1.4B | top 8 copying | 59.8 / 78.0 | 0.0 / 35.4 | 66.4 / 89.6 | 2.132 / 2.121 |
+| Pythia-1.4B | top 2 Natural | 68.6 / 71.0 | 6.4 / 27.1 | 80.4 / 85.6 | 2.107 / 2.089 |
+| Pythia-1.4B | top 4 Natural | 62.8 / 72.3 | 0.6 / 28.3 | 72.8 / 85.8 | 2.147 / 2.098 |
+| Pythia-1.4B | top 8 Natural | 60.6 / 75.0 | 0.0 / 32.9 | 72.0 / 88.5 | 2.171 / 2.114 |
+| Pythia-1.4B | top 4 suppressing | 79.6 / 69.7 | 73.6 / 19.7 | 96.0 / 82.9 | 2.096 / 2.099 |
+| Pythia-1.4B | top 8 suppressing | 90.6 / 75.7 | 45.2 / 20.8 | 99.2 / 86.2 | 2.171 / 2.125 |
+| Pythia-1.4B | top 12 suppressing | 92.4 / 78.5 | 53.0 / 24.6 | 99.6 / 89.5 | 2.196 / 2.182 |
+| OLMo-2-1B | none | 74.2 | 27.8 | 88.0 | 2.325 |
+| OLMo-2-1B | top 2 copying | 69.6 / 77.3 | 4.2 / 26.0 | 82.4 / 89.2 | 2.355 / 2.338 |
+| OLMo-2-1B | top 4 copying | 75.0 / 78.6 | 0.2 / 25.6 | 81.0 / 90.2 | 2.417 / 2.358 |
+| OLMo-2-1B | top 8 copying | 73.6 / 81.7 | 0.0 / 25.1 | 75.0 / 91.1 | 2.504 / 2.375 |
+| OLMo-2-1B | top 2 Natural | 71.6 / 78.1 | 1.6 / 29.2 | 81.2 / 90.8 | 2.374 / 2.340 |
+| OLMo-2-1B | top 4 Natural | 66.6 / 79.5 | 0.0 / 28.5 | 74.8 / 90.5 | 2.424 / 2.349 |
+| OLMo-2-1B | top 8 Natural | 73.0 / 82.7 | 0.0 / 26.5 | 79.6 / 91.8 | 2.550 / 2.382 |
+| OLMo-2-1B | top 4 suppressing | 93.4 / 78.6 | 51.2 / 23.0 | 99.4 / 89.9 | 2.505 / 2.363 |
+| OLMo-2-1B | top 8 suppressing | 95.8 / 80.1 | 68.4 / 18.6 | 99.4 / 89.6 | 2.712 / 2.381 |
+
+**Removing the suppressing heads: paired differences (points; loss in nats)**
+
+| Model | Suppressing heads removed | Natural looping, over intact | over random | Copied, over intact | Loss, over random |
+|---|---|---|---|---|---|
+| Pythia-1.4B | top 4 | 10.6 [7.0, 14.4] | 9.9 [7.1, 12.7] | 48.8 [44.4, 53.2] | -0.003 [-0.005, -0.001] |
+| Pythia-1.4B | top 8 | 21.6 [17.4, 25.8] | 14.9 [12.2, 17.7] | 20.4 [14.4, 26.2] | +0.046 [0.040, 0.052] |
+| Pythia-1.4B | top 12 (all) | 23.4 [19.4, 27.6] | 13.9 [11.3, 16.5] | 28.2 [22.4, 34.0] | +0.015 [0.002, 0.029] |
+| OLMo-2-1B | top 4 | 19.2 [15.2, 23.2] | 14.8 [12.1, 17.5] | 23.4 [19.2, 27.6] | +0.142 [0.112, 0.174] |
+| OLMo-2-1B | top 8 (all) | 21.6 [17.4, 25.6] | 15.7 [13.3, 18.1] | 40.6 [35.8, 45.4] | +0.331 [0.297, 0.367] |
+
+**Heads in each set**
+
+| Model | Set | Heads |
+|---|---|---|
+| OLMo-2-1B | top 2 copying | L9H3, L10H7 |
+| OLMo-2-1B | top 4 copying | L6H6, L6H8, L9H3, L10H7 |
+| OLMo-2-1B | top 8 copying | L6H6, L6H8, L8H1, L9H3, L10H7, L12H7, L12H9, L15H13 |
+| OLMo-2-1B | top 2 Natural | L6H8, L9H3 |
+| OLMo-2-1B | top 4 Natural | L2H2, L6H8, L9H3, L10H7 |
+| OLMo-2-1B | top 8 Natural | L2H2, L6H6, L6H8, L9H3, L10H4, L10H7, L11H11, L12H9 |
+| OLMo-2-1B | top 4 suppressing | L0H10, L10H0, L11H0, L11H4 |
+| OLMo-2-1B | top 8 suppressing | L0H10, L2H6, L3H5, L9H15, L10H0, L11H0, L11H4, L13H6 |
+| Pythia-1.4B | top 2 copying | L8H4, L10H9 |
+| Pythia-1.4B | top 4 copying | L5H11, L8H4, L10H0, L10H9 |
+| Pythia-1.4B | top 8 copying | L5H11, L8H4, L9H5, L10H0, L10H3, L10H9, L12H12, L17H10 |
+| Pythia-1.4B | top 2 Natural | L8H4, L12H12 |
+| Pythia-1.4B | top 4 Natural | L4H15, L8H4, L10H9, L12H12 |
+| Pythia-1.4B | top 8 Natural | L2H5, L4H15, L5H4, L5H11, L8H4, L10H3, L10H9, L12H12 |
+| Pythia-1.4B | top 4 suppressing | L6H8, L8H0, L8H6, L10H5 |
+| Pythia-1.4B | top 8 suppressing | L0H2, L2H6, L6H8, L8H0, L8H6, L10H5, L11H2, L12H7 |
+| Pythia-1.4B | top 12 suppressing | L0H2, L0H9, L2H6, L5H5, L6H8, L8H0, L8H6, L9H1, L9H6, L10H5, L11H2, L12H7 |
 
 ## Does Natural repetition come to depend on copying heads?
 
